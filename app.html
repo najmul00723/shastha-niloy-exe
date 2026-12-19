@@ -1,0 +1,1692 @@
+<!DOCTYPE html><html lang="bn"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>স্বাস্থ্য নিলয় — রোগীর হিসাব ও ডিজিটাল হালখাতা</title>
+  <meta name="theme-color" content="#00374E">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+        'purple': '#6D28D9',
+        'on-purple': '#FFFFFF',
+        'purple-container': '#EDE9FE',
+        'on-purple-container': '#4C1D95',
+        'teal': '#0F766E',
+        'on-teal': '#FFFFFF',
+        'teal-container': '#CCFBF1',
+        'on-teal-container': '#134E4A',
+        'gold': '#B8860B',
+        'gold-container': '#FFFDF4',
+        'light-primary': '#00374E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0E6BA8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#334155',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0F2FE',
+        'light-on-secondary-container': '#0C4A6E',
+        'light-tertiary': '#4B2C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDDB9',
+        'light-on-tertiary-container': '#472A00',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#F1F5F9',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F1F5F9',
+        'light-surface-dim': '#CBD5E1',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#E2E8F0',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#DBEAFE',
+        'light-on-surface-variant': '#334155',
+        'light-outline': '#475569',
+        'light-outline-variant': '#94A3B8',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#7DD3FC',
+        'dark-primary': '#97CDEF',
+        'dark-on-primary': '#00344A',
+        'dark-primary-container': '#0B4F6C',
+        'dark-on-primary-container': '#E3F3FF',
+        'dark-secondary': '#B5C9D8',
+        'dark-on-secondary': '#1F333E',
+        'dark-secondary-container': '#384B58',
+        'dark-on-secondary-container': '#D1E5F5',
+        'dark-tertiary': '#F5BC79',
+        'dark-on-tertiary': '#472A00',
+        'dark-tertiary-container': '#684107',
+        'dark-on-tertiary-container': '#FFDDB9',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111416',
+        'dark-on-background': '#E1E2E5',
+        'dark-surface': '#111416',
+        'dark-surface-dim': '#111416',
+        'dark-surface-bright': '#37393C',
+        'dark-surface-container-lowest': '#0C0F10',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#282A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E1E2E5',
+        'dark-surface-variant': '#41484D',
+        'dark-on-surface-variant': '#C0C7CE',
+        'dark-outline': '#8A9298',
+        'dark-outline-variant': '#41484D',
+        'dark-inverse-surface': '#E1E2E5',
+        'dark-inverse-on-surface': '#2E3133',
+        'dark-inverse-primary': '#2A6482',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Tiro Bangla"', 'sans-serif'],
+        'headline': ['"Noto Sans Bengali"', 'sans-serif'],
+        'title': ['"Noto Sans Bengali"', 'sans-serif'],
+        'body': ['"Noto Sans Bengali"', 'sans-serif'],
+        'label': ['"Noto Sans Bengali"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '52px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '40px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .voided { opacity: 0.45; text-decoration: line-through; }
+
+    /* Halkhata Card — user design sample */
+    .halkhataCard,.halkhataCard *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .halkhataCard{--hk-p:#00374E;--hk-g:#B8860B;--hk-t:#0F766E;position:relative;background:linear-gradient(180deg,#FFFDF7,#fff 55%,#F8FAFC);border:3px solid var(--hk-p);border-radius:18px;padding:10px;box-shadow:0 12px 32px rgba(0,55,78,.12);overflow:hidden;page-break-inside:avoid;color:#0F172A;font-family:"Noto Sans Bengali","Tiro Bangla",sans-serif;text-align:center}
+    .halkhataCard.blue{--hk-p:#0B4F6C;--hk-g:#1D4ED8;--hk-t:#0369A1}
+    .halkhataCard.green{--hk-p:#14532D;--hk-g:#15803D;--hk-t:#0F766E}
+    .halkhataCard.bw{--hk-p:#111;--hk-g:#333;--hk-t:#444;background:#fff}.halkhataCard.bw .hk-inner{background:#fff}.halkhataCard.bw .hk-bismillah{color:#111}.halkhataCard.bw .hk-badge{background:#fff;color:#111;border-color:#111}.halkhataCard.bw .hk-due{background:#fff;border-color:#111}.halkhataCard.bw .hk-due-label,.halkhataCard.bw .hk-due-amount{color:#111}.halkhataCard.bw .hk-meta{background:#fff;border-color:#999}.halkhataCard.bw .hk-sub{color:#eee}.hk-sign img{max-height:44px;max-width:150px;display:block;margin:0 auto 2px;object-fit:contain}.layout3 .hk-sign img,.layout6 .hk-sign img{max-height:26px}
+    .hk-inner{box-sizing:border-box;position:relative;border:2px solid var(--hk-g);border-radius:12px;padding:16px 20px 14px;height:100%;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(circle at top right,rgba(254,243,199,.42),transparent 45%),radial-gradient(circle at bottom left,rgba(209,250,229,.38),transparent 45%),#fff}
+    .hk-corner{position:absolute;width:24px;height:24px;color:var(--hk-g);pointer-events:none}
+    .hk-tl{top:5px;left:5px}.hk-tr{top:5px;right:5px;transform:scaleX(-1)}.hk-bl{bottom:5px;left:5px;transform:scaleY(-1)}.hk-br{bottom:5px;right:5px;transform:scale(-1,-1)}
+    .hk-bismillah{font-family:"Tiro Bangla",serif;font-size:15px;font-weight:700;color:#92400E;margin-bottom:8px}
+    .hk-banner{display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(135deg,var(--hk-p),var(--hk-t));color:#fff;border-radius:12px;padding:10px 16px;border-bottom:4px solid var(--hk-g);text-align:left}
+    .hk-emblem{width:42px;height:42px;border-radius:10px;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .hk-title{font-family:"Tiro Bangla",serif;font-size:26px;font-weight:700;line-height:1.15}
+    .hk-sub{font-size:13px;color:#E0F2FE;margin-top:2px}
+    .hk-occasion{display:flex;justify-content:center;margin:10px 0 8px}
+    .hk-badge{display:inline-flex;background:#FEF3C7;color:#78350F;border:2px solid #D97706;border-radius:999px;padding:3px 20px;font-family:"Tiro Bangla",serif;font-size:18px;font-weight:700}
+    .hk-name{font-size:19px;font-weight:800;color:var(--hk-p);line-height:1.35}
+    .hk-guardian{font-size:14px;font-weight:600;color:#334155}
+    .hk-invite{font-family:"Tiro Bangla",serif;font-size:15px;line-height:1.5;color:#1E293B;margin:6px auto 0;max-width:540px}
+    .hk-due{margin:8px auto 10px;max-width:440px;width:100%;background:#FEF2F2;border:2px solid #DC2626;border-radius:14px;padding:8px 16px;box-shadow:inset 0 0 0 3px #fff}
+    .hk-due-label{font-size:14px;font-weight:700;color:#7F1D1D}
+    .hk-due-amount{font-size:34px;font-weight:800;color:#B91C1C;line-height:1.2}
+    .hk-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#F1F5F9;border:1.5px solid #CBD5E1;border-radius:10px;padding:8px 12px;margin-bottom:10px;text-align:left}
+    .hk-meta-label{display:block;font-size:12px;font-weight:700;color:#475569}
+    .hk-meta-value{font-size:14px;font-weight:700;color:#0F172A}
+    .hk-footer{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding-top:8px;border-top:1.5px dashed #CBD5E1;text-align:left}
+    .hk-closing{font-size:14px;color:#334155;line-height:1.4}
+    .hk-brand{font-family:"Tiro Bangla",serif;font-size:17px;font-weight:700;color:var(--hk-p)}
+    .hk-sign{text-align:center;min-width:140px;border-top:1.5px solid #475569;padding-top:4px;font-size:12px;font-weight:600;color:#475569}
+    .cardsGrid{display:grid;gap:16px}
+    .cardsGrid.layout1,.cardsGrid.layout2,.cardsGrid.layout3{grid-template-columns:1fr}
+    .cardsGrid.layout4,.cardsGrid.layout6{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media print{
+      header,nav,.noprint{display:none!important}
+      @page{size:A4;margin:8mm}
+      body{background:#fff!important}
+      main{padding:0!important;max-width:100%!important}
+      .cardsGrid{gap:4mm}
+      .halkhataCard{box-shadow:none;margin:0}
+      .cardsGrid.layout1 .halkhataCard{height:281mm}
+      .cardsGrid.layout2 .halkhataCard,.cardsGrid.layout4 .halkhataCard{height:138.5mm}
+      .cardsGrid.layout3 .halkhataCard,.cardsGrid.layout6 .halkhataCard{height:91mm;padding:6px}
+      .layout3 .hk-inner,.layout6 .hk-inner{padding:8px 14px 14px;justify-content:flex-start}
+      .layout3 .hk-bismillah,.layout6 .hk-bismillah{font-size:12px;margin-bottom:4px}
+      .layout3 .hk-banner,.layout6 .hk-banner{padding:5px 10px;gap:8px}
+      .layout3 .hk-emblem,.layout6 .hk-emblem{width:24px;height:24px}
+      .layout3 .hk-title{font-size:18px}.layout6 .hk-title{font-size:15px}
+      .layout3 .hk-sub,.layout6 .hk-sub{font-size:11px}
+      .layout3 .hk-occasion,.layout6 .hk-occasion{margin:5px 0 4px}
+      .layout3 .hk-badge{font-size:13px;padding:0 12px}.layout6 .hk-badge{font-size:11px;padding:0 10px}
+      .layout3 .hk-name{font-size:15px}.layout6 .hk-name{font-size:12px}
+      .layout3 .hk-guardian,.layout6 .hk-guardian{font-size:11px}
+      .layout3 .hk-invite{font-size:12px;line-height:1.4}.layout6 .hk-invite{font-size:10px;line-height:1.25}
+      .layout3 .hk-due,.layout6 .hk-due{margin:4px auto 5px;padding:3px 10px}
+      .layout3 .hk-due-amount{font-size:23px}.layout6 .hk-due-amount{font-size:18px}
+      .layout3 .hk-due-label,.layout6 .hk-due-label{font-size:11px}
+      .layout3 .hk-meta,.layout6 .hk-meta{padding:3px 8px;margin-bottom:3px}
+      .layout3 .hk-meta-value{font-size:12px}.layout6 .hk-meta-value{font-size:11px}
+      .layout3 .hk-footer,.layout6 .hk-footer{padding-top:3px;margin-top:auto}
+      .layout3 .hk-closing{font-size:12px;line-height:1.4}.layout6 .hk-closing{font-size:10px;line-height:1.3}
+      .layout3 .hk-brand{font-size:14px}.layout6 .hk-brand{font-size:11px}
+      .layout3 .hk-sign,.layout6 .hk-sign{min-width:100px;font-size:10px}
+      .layout4 .hk-title{font-size:20px}.layout4 .hk-due-amount{font-size:26px}.layout4 .hk-invite{font-size:13px}
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body text-body-md antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top App Header -->
+  <header class="bg-light-primary text-light-on-primary sticky top-0 z-30 border-b border-light-primary-container shadow-sm">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <div class="w-10 h-10 rounded-md bg-light-primary-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-light-on-primary text-headline-md" aria-hidden="true">local_hospital</span>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-display text-headline-md text-light-on-primary leading-tight truncate" data-design-text-token="headline-md">স্বাস্থ্য নিলয়</h1>
+          <p id="clinicSub" class="font-body text-label-sm text-light-on-primary-container truncate" data-design-text-token="label-sm">Dr. AB Siddik · বাথাগাছি, মহেশপুর, ঝিনাইদহ</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <div id="netStatus" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+          <span class="w-2 h-2 rounded-full bg-success-container"></span>
+          <span>অনলাইন</span>
+        </div>
+        <button type="button" onclick="patientForm()" data-component-id="button-header-new" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-success text-on-success font-label text-label-lg hover:opacity-90 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+          <span class="hidden sm:inline" data-design-text-token="label-lg">নতুন রোগী</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main App Shell -->
+  <div class="flex-1 flex flex-col md:flex-row max-w-7xl w-full mx-auto">
+    <!-- Desktop Sidebar / Mobile Bottom Nav -->
+    <aside class="md:w-64 md:shrink-0 md:border-r border-light-outline-variant bg-light-surface-container-lowest md:sticky md:top-16 md:self-start md:h-[calc(100vh-4rem)] md:overflow-y-auto">
+      <nav id="mainNav" aria-label="প্রধান মেনু" class="fixed bottom-0 left-0 right-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-gutter-xs flex flex-row overflow-x-auto gap-gutter-xs md:static md:border-t-0 md:p-gutter-md md:flex-col md:gap-gutter-xs"></nav>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main id="view" class="flex-1 p-gutter-md md:p-gutter-lg pb-24 md:pb-gutter-xl min-w-0 flex flex-col gap-gutter-lg"></main>
+  </div>
+
+  <!-- Modal Overlay -->
+  <div id="modalWrap" class="fixed inset-0 bg-light-on-surface/50 z-50 hidden items-center justify-center p-gutter-md" role="dialog" aria-modal="true">
+    <div id="modalBox" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg max-w-xl w-full max-h-[921px] overflow-y-auto shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 bg-light-inverse-surface text-light-inverse-on-surface px-gutter-lg py-gutter-sm rounded-full shadow-lg font-label text-label-lg z-50 hidden max-w-[92vw] text-center"></div>
+
+<script>
+"use strict";
+
+const SEED = {
+  "clinic": {
+    "name": "স্বাস্থ্য নিলয়",
+    "doctor": "Dr. AB Siddik",
+    "address": "বাথাগাছি, মহেশপুর, ঝিনাইদহ",
+    "phone": "",
+    "cardText": "আপনাকে আমাদের হালখাতা অনুষ্ঠানে আন্তরিক আমন্ত্রণ জানাচ্ছি। আপনার উপস্থিতি একান্তভাবে কাম্য।"
+  },
+  "patients": [],
+  "villages": [],
+  "sessions": [],
+  "cards": [],
+  "audit": [],
+  "warnings": [],
+  "lastBackup": null,
+  "pin": "",
+  "onboarded": false
+};
+
+const LS_KEY = "shasthaNiloyDB_v3_newdesign";
+let DB;
+try {
+  const raw = localStorage.getItem(LS_KEY);
+  DB = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(SEED));
+} catch (e) {
+  DB = JSON.parse(JSON.stringify(SEED));
+}
+
+DB.driveClientId = DB.driveClientId || "";
+DB.driveAutoBackup = !!DB.driveAutoBackup;
+DB.driveFileId = DB.driveFileId || "";
+
+let currentView = "dashboard", currentPatient = null, unlocked = !DB.pin;
+let _autoBackupTimer = null, _savingBackup = false, _resetting = false;
+
+function save() {
+  try {
+    localStorage.setItem(LS_KEY, JSON.stringify(DB));
+  } catch (e) {}
+  if (!_resetting && DB.driveAutoBackup && DB.driveClientId && navigator.onLine && !_savingBackup) {
+    clearTimeout(_autoBackupTimer);
+    _autoBackupTimer = setTimeout(() => driveBackup(false).catch(() => {}), 8000);
+  }
+}
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+const BN = "০১২৩৪৫৬৭৮৯";
+const bn = n => String(n).replace(/\d/g, d => BN[d]);
+const tk = n => "৳ " + bn(Number(n || 0).toLocaleString("en-IN"));
+const today = () => new Date().toISOString().slice(0, 10);
+const fmtDate = d => d ? bn(d.split("-").reverse().join("/")) : "—";
+
+function audit(action, detail) {
+  DB.audit.unshift({ at: new Date().toLocaleString("bn-BD"), action, detail: detail || "" });
+}
+function patientDue(p) {
+  return p.entries.filter(e => !e.voided).reduce((s, e) => s + (+e.price || 0) - (+e.paid || 0), 0);
+}
+function totals() {
+  let due = 0, paid = 0, charge = 0;
+  DB.patients.forEach(p => p.entries.forEach(e => {
+    if (!e.voided) { charge += +e.price || 0; paid += +e.paid || 0; }
+  }));
+  due = charge - paid;
+  return { due, paid, charge };
+}
+function toast(m) {
+  const t = document.getElementById("toast");
+  t.textContent = m;
+  t.classList.remove("hidden");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.add("hidden"), 3400);
+}
+function net() {
+  const el = document.getElementById("netStatus");
+  if (!el) return;
+  if (navigator.onLine) {
+    el.innerHTML = `<span class="w-2 h-2 rounded-full bg-success-container"></span><span>অনলাইন</span>`;
+  } else {
+    el.innerHTML = `<span class="w-2 h-2 rounded-full bg-light-error-container"></span><span>অফলাইন — ডিভাইসে সেভ হচ্ছে</span>`;
+  }
+}
+addEventListener("online", () => {
+  net();
+  toast("ইন্টারনেট সংযোগ পাওয়া গেছে");
+  if (DB.driveAutoBackup && DB.driveClientId) setTimeout(() => driveBackup(false).catch(() => {}), 1500);
+});
+addEventListener("offline", net);
+
+const NAV = [
+  ["dashboard", "dashboard", "ড্যাশবোর্ড", "text-info"],
+  ["patients", "group", "রোগী ও বকেয়া", "text-light-error"],
+  ["halkhata", "menu_book", "হালখাতা সেশন", "text-purple"],
+  ["cards", "mail", "হালখাতা কার্ড", "text-warning"],
+  ["import", "upload_file", "Excel Import", "text-teal"],
+  ["reports", "bar_chart", "রিপোর্ট / Export", "text-success"],
+  ["backup", "cloud_sync", "Backup", "text-light-primary-container"],
+  ["help", "help_outline", "ব্যবহার নির্দেশিকা", "text-purple"],
+  ["settings", "settings", "সেটিংস", "text-light-secondary"]
+];
+
+function renderNav() {
+  document.getElementById("mainNav").innerHTML = NAV.map(([k, icon, label, iconColor]) => {
+    const active = currentView === k || (currentView === "patient" && k === "patients");
+    return `<button type="button" onclick="go('${k}')" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change border-2 ${active ? 'bg-light-primary text-light-on-primary border-light-primary shadow-sm' : 'border-transparent text-light-on-surface hover:bg-info-container/50'}">
+      <span class="material-symbols-outlined text-title-lg ${active ? 'text-light-on-primary' : iconColor}" aria-hidden="true">${icon}</span>
+      <span data-design-text-token="label-lg">${label}</span>
+    </button>`;
+  }).join("");
+}
+
+function go(v, pid) {
+  currentView = v;
+  if (pid) currentPatient = pid;
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function render() {
+  renderNav();
+  net();
+  document.getElementById("clinicSub").textContent = `${DB.clinic.doctor} · ${DB.clinic.address}`;
+  const el = document.getElementById("view");
+  if (!unlocked) {
+    el.innerHTML = `<div class="max-w-md mx-auto w-full mt-10 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl shadow-sm text-center flex flex-col gap-gutter-md">
+      <div class="w-14 h-14 mx-auto rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center">
+        <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">lock</span>
+      </div>
+      <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">নিরাপত্তা PIN দিন</h2>
+      <p class="text-body-md text-light-on-surface-variant">অ্যাপের হিসাব দেখতে আপনার নির্ধারিত PIN লিখুন</p>
+      <input id="pinIn" type="password" inputmode="numeric" placeholder="PIN লিখুন" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm text-center font-mono text-title-lg focus:border-light-primary focus:ring-light-primary">
+      <button type="button" class="w-full py-gutter-sm px-gutter-lg rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors" onclick="tryPin()">খুলুন</button>
+    </div>`;
+    return;
+  }
+  ({
+    dashboard: vDashboard,
+    patients: vPatients,
+    patient: vPatient,
+    halkhata: vHalkhata,
+    cards: vCards,
+    import: vImport,
+    reports: vReports,
+    backup: vBackup,
+    help: vHelp,
+    settings: vSettings
+  }[currentView] || vDashboard)(el);
+}
+
+function tryPin() {
+  if (document.getElementById("pinIn").value === DB.pin) {
+    unlocked = true;
+    render();
+    maybeOnboard();
+  } else {
+    toast("ভুল PIN — আবার চেষ্টা করুন");
+  }
+}
+
+/* ---------- Dashboard ---------- */
+function vDashboard(el) {
+  const t = totals(), td = today();
+  let todayPaid = 0, todayCharge = 0;
+  const recent = [];
+  DB.patients.forEach(p => p.entries.forEach(e => {
+    if (e.voided) return;
+    if (e.date === td) { todayPaid += +e.paid || 0; todayCharge += +e.price || 0; }
+    recent.push({ p, e });
+  }));
+  recent.sort((a, b) => (b.e.date || "").localeCompare(a.e.date || ""));
+  const dueList = [...DB.patients].map(p => ({ p, d: patientDue(p) })).filter(x => x.d > 0).sort((a, b) => b.d - a.d);
+  const sess = DB.sessions.find(s => s.status === "চলমান");
+
+  el.innerHTML = `
+  ${DB.warnings && DB.warnings.length ? `
+    <div class="bg-warning-container border border-warning rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm text-on-warning-container font-title text-title-md">
+        <span class="material-symbols-outlined" aria-hidden="true">warning</span>
+        <span>যাচাই প্রয়োজন (${bn(DB.warnings.length)}টি)</span>
+      </div>
+      <div class="text-body-md text-on-warning-container">${DB.warnings.map(esc).join("<br>")}</div>
+      <div><button type="button" class="px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-lowest text-on-warning-container font-label text-label-lg border border-warning" onclick="DB.warnings=[];save();render()">যাচাই শেষ — সতর্কতা সরান</button></div>
+    </div>` : ""}
+
+  <!-- Page Header -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+    <div>
+      <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">ক্লিনিক ড্যাশবোর্ড</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">আজকের তারিখ: ${fmtDate(td)} · সকল রোগীর হিসাব ও হালখাতা সারসংক্ষেপ</p>
+    </div>
+    <div class="flex items-center gap-gutter-sm">
+      <button type="button" onclick="go('cards')" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-warning-container text-on-warning-container font-label text-label-lg hover:opacity-90 transition-colors">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+        <span>হালখাতা কার্ড</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 6 Colorful High-Contrast KPI Metric Cards -->
+  <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+    <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-info-container/45 border-2 border-info/30 rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm h-full">
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-info-container">মোট রোগী</span>
+        <span class="w-11 h-11 rounded-md bg-info text-on-info flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">group</span></span>
+      </header>
+      <div class="font-headline text-headline-lg text-on-info-container tabular-nums" data-design-text-token="headline-lg">${bn(DB.patients.length)} জন</div>
+    </article>
+
+    <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-purple-container/50 border-2 border-purple/30 rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm h-full">
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-purple-container">গ্রাম / এলাকা</span>
+        <span class="w-11 h-11 rounded-md bg-purple text-on-purple flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">location_on</span></span>
+      </header>
+      <div class="font-headline text-headline-lg text-on-purple-container tabular-nums" data-design-text-token="headline-lg">${bn(DB.villages.length)} টি</div>
+    </article>
+
+    <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-error-container/60 border-2 border-light-error/35 rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm h-full">
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-error-container">মোট বকেয়া</span>
+        <span class="w-11 h-11 rounded-md bg-light-error text-light-on-error flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">account_balance_wallet</span></span>
+      </header>
+      <div class="font-headline text-headline-lg text-light-error tabular-nums" data-design-text-token="headline-lg">${tk(t.due)}</div>
+    </article>
+
+    <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-success-container/60 border-2 border-success/35 rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm h-full">
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-success-container">মোট আদায়</span>
+        <span class="w-11 h-11 rounded-md bg-success text-on-success flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">payments</span></span>
+      </header>
+      <div class="font-headline text-headline-lg text-success tabular-nums" data-design-text-token="headline-lg">${tk(t.paid)}</div>
+    </article>
+
+    <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-teal-container/55 border-2 border-teal/35 rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm h-full">
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-teal-container">আজকের আদায়</span>
+        <span class="w-11 h-11 rounded-md bg-teal text-on-teal flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">today</span></span>
+      </header>
+      <div>
+        <div class="font-headline text-headline-lg text-on-teal-container tabular-nums" data-design-text-token="headline-lg">${tk(todayPaid)}</div>
+        <p class="font-body text-label-sm text-on-teal-container tabular-nums" data-design-text-token="label-sm">আজকের বিল: ${tk(todayCharge)}</p>
+      </div>
+    </article>
+
+    <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-warning-container/65 border-2 border-warning/35 rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm h-full">
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-warning-container">চলতি হালখাতা সেশন</span>
+        <span class="w-11 h-11 rounded-md bg-warning text-on-warning flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu_book</span></span>
+      </header>
+      <div class="font-title text-title-lg text-on-warning-container" data-design-text-token="title-lg">${sess ? esc(sess.name) : "কোনো সেশন চালু নেই"}</div>
+    </article>
+  </section>
+
+  <!-- Instant Search Bar -->
+  <section class="bg-light-surface-container-lowest border-2 border-light-primary-container/30 rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+    <div class="flex flex-col sm:flex-row gap-gutter-sm items-stretch sm:items-center">
+      <div class="relative flex-1">
+        <span class="material-symbols-outlined text-light-primary absolute left-3 top-1/2 -translate-y-1/2 text-title-lg" aria-hidden="true">search</span>
+        <input id="qDash" type="text" placeholder="রোগীর নাম, পিতার নাম, গ্রাম বা মোবাইল লিখুন — বকেয়া সঙ্গে সঙ্গে দেখাবে" oninput="dashSearch(this.value)" class="w-full pl-11 pr-gutter-md py-gutter-sm rounded-md border-2 border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+      </div>
+      <button type="button" onclick="patientForm()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-success text-on-success font-label text-label-lg hover:opacity-90 transition-colors shrink-0 shadow-sm">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person_add</span>
+        <span>নতুন রোগী</span>
+      </button>
+    </div>
+    <div id="dashRes"></div>
+  </section>
+
+  <!-- Due Patients & Recent Transactions Split -->
+  <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-start">
+    <div class="bg-light-surface-container-lowest border-2 border-light-error/25 rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h3 class="font-headline text-headline-md text-light-error" data-design-text-token="headline-md">বকেয়া রোগীদের তালিকা</h3>
+        <button type="button" onclick="go('patients')" class="px-gutter-md py-gutter-xs rounded-md bg-light-error-container text-light-on-error-container font-label text-label-sm hover:opacity-90">সব দেখুন →</button>
+      </div>
+      ${dueTable(dueList)}
+    </div>
+
+    <div class="bg-light-surface-container-lowest border-2 border-info/25 rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h3 class="font-headline text-headline-md text-info" data-design-text-token="headline-md">সাম্প্রতিক লেনদেন</h3>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-info-container text-on-info-container font-label text-label-sm">সর্বশেষ ১০টি</span>
+      </div>
+      ${recent.length ? `
+        <div class="w-full overflow-x-auto rounded-md border-2 border-light-outline-variant">
+          <table class="w-full border-collapse text-left">
+            <thead class="bg-light-primary text-light-on-primary">
+              <tr>
+                <th class="px-gutter-sm py-gutter-sm font-label text-label-sm">তারিখ</th>
+                <th class="px-gutter-sm py-gutter-sm font-label text-label-sm">রোগী ও বিবরণ</th>
+                <th class="px-gutter-sm py-gutter-sm font-label text-label-sm text-right">বিল</th>
+                <th class="px-gutter-sm py-gutter-sm font-label text-label-sm text-right">জমা</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant">
+              ${recent.slice(0, 10).map(({ p, e }) => `
+                <tr class="hover:bg-info-container/30 cursor-pointer transition-colors" onclick="go('patient','${p.id}')">
+                  <td class="px-gutter-sm py-gutter-sm font-body text-label-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">${fmtDate(e.date)}</td>
+                  <td class="px-gutter-sm py-gutter-sm">
+                    <div class="font-title text-body-md font-bold text-light-on-surface">${esc(p.name)}</div>
+                    <div class="font-body text-label-sm text-light-on-surface-variant">${esc(e.desc)}</div>
+                  </td>
+                  <td class="px-gutter-sm py-gutter-sm text-right font-body text-body-md tabular-nums whitespace-nowrap">${e.price ? tk(e.price) : "—"}</td>
+                  <td class="px-gutter-sm py-gutter-sm text-right font-body text-body-md font-bold text-success tabular-nums whitespace-nowrap">${e.paid ? tk(e.paid) : "—"}</td>
+                </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>` : `<p class="text-body-md text-light-on-surface-variant">এখনো কোনো লেনদেন হয়নি।</p>`}
+    </div>
+  </section>`;
+}
+
+function dueTable(list) {
+  if (!list.length) {
+    return `<div class="p-gutter-md rounded-md bg-success-container text-on-success-container font-label text-label-lg flex items-center gap-gutter-sm">
+      <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+      <span>কারো বকেয়া নেই — সব হিসাব পরিশোধিত</span>
+    </div>`;
+  }
+  return `<div class="w-full overflow-x-auto rounded-md border-2 border-light-outline-variant">
+    <table class="w-full border-collapse text-left">
+      <thead class="bg-light-primary text-light-on-primary">
+        <tr>
+          <th class="px-gutter-md py-gutter-sm font-label text-label-sm">রোগীর নাম</th>
+          <th class="px-gutter-md py-gutter-sm font-label text-label-sm">গ্রাম</th>
+          <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-right">বর্তমান বকেয়া</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-light-outline-variant">
+        ${list.map(({ p, d }) => `
+          <tr class="hover:bg-light-error-container/25 cursor-pointer transition-colors" onclick="go('patient','${p.id}')">
+            <td class="px-gutter-md py-gutter-sm">
+              <div class="font-title text-body-md font-bold text-light-on-surface">${esc(p.name)}</div>
+              ${p.father ? `<div class="font-body text-label-sm text-light-on-surface-variant">${esc(p.father)}</div>` : ""}
+            </td>
+            <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface-variant">${esc(p.village || "—")}</td>
+            <td class="px-gutter-md py-gutter-sm text-right font-title text-title-md font-bold text-light-error tabular-nums whitespace-nowrap">${tk(d)}</td>
+          </tr>`).join("")}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function searchPatients(q) {
+  q = (q || "").trim().toLowerCase();
+  if (!q) return [];
+  return DB.patients
+    .filter(p => [p.name, p.father, p.address, p.village, p.mobile, p.id].join(" ").toLowerCase().includes(q))
+    .map(p => ({ p, d: patientDue(p) }))
+    .sort((a, b) => b.d - a.d);
+}
+function dashSearch(q) {
+  document.getElementById("dashRes").innerHTML = q ? dueTable(searchPatients(q)) : "";
+}
+
+/* ---------- Patients ---------- */
+function vPatients(el) {
+  el.innerHTML = `
+  <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+      <div>
+        <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">রোগী ও বকেয়া তালিকা</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant">মোট নিবন্ধিত রোগী: ${bn(DB.patients.length)} জন</p>
+      </div>
+      <button type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-success text-on-success font-label text-label-lg hover:opacity-90 transition-colors" onclick="patientForm()">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+        <span>নতুন রোগী যুক্ত করুন</span>
+      </button>
+    </div>
+
+    <div class="flex flex-col md:flex-row gap-gutter-sm items-stretch md:items-center">
+      <div class="relative flex-1">
+        <span class="material-symbols-outlined text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 text-title-md" aria-hidden="true">search</span>
+        <input id="q" type="text" placeholder="নাম / পিতার নাম / গ্রাম / মোবাইল / ID দিয়ে খুঁজুন" oninput="listPatients()" class="w-full pl-10 pr-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+      </div>
+      <select id="vFilter" onchange="listPatients()" class="rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+        <option value="">সব গ্রাম</option>
+        ${DB.villages.map(v => `<option>${esc(v)}</option>`).join("")}
+      </select>
+      <label class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant cursor-pointer font-label text-label-lg text-light-on-surface shrink-0">
+        <input type="checkbox" id="onlyDue" onchange="listPatients()" class="rounded text-light-primary focus:ring-light-primary">
+        <span>শুধু বকেয়া</span>
+      </label>
+    </div>
+
+    <div id="pList"></div>
+  </div>`;
+  listPatients();
+}
+
+function listPatients() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const v = document.getElementById("vFilter").value;
+  const od = document.getElementById("onlyDue").checked;
+  let list = DB.patients
+    .map(p => ({ p, d: patientDue(p) }))
+    .filter(({ p, d }) => (!v || p.village === v) && (!od || d > 0) && (!q || [p.name, p.father, p.address, p.village, p.mobile, p.id].join(" ").toLowerCase().includes(q)))
+    .sort((a, b) => b.d - a.d);
+
+  document.getElementById("pList").innerHTML = list.length ? `
+    <div class="w-full overflow-x-auto rounded-md border border-light-outline-variant">
+      <table class="w-full border-collapse text-left">
+        <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+          <tr>
+            <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-primary">ID</th>
+            <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-primary">রোগীর নাম</th>
+            <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-primary">গ্রাম</th>
+            <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-primary">মোবাইল</th>
+            <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-primary text-right">বর্তমান বকেয়া</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-light-outline-variant">
+          ${list.map(({ p, d }) => `
+            <tr class="hover:bg-light-surface-container-low cursor-pointer transition-colors" onclick="go('patient','${p.id}')">
+              <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant">${p.id}</td>
+              <td class="px-gutter-md py-gutter-sm">
+                <div class="font-title text-body-md font-semibold text-light-on-surface">${esc(p.name)}</div>
+                ${p.father ? `<div class="font-body text-label-sm text-light-on-surface-variant">${esc(p.father)}</div>` : ""}
+              </td>
+              <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface-variant">${esc(p.village || "—")}</td>
+              <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface-variant tabular-nums">${bn(p.mobile || "—")}</td>
+              <td class="px-gutter-md py-gutter-sm text-right whitespace-nowrap">
+                <span class="font-title text-title-md font-bold tabular-nums ${d > 0 ? 'text-light-error' : 'text-success'}">${tk(d)}</span>
+                ${d <= 0 ? `<span class="ml-2 inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">পরিশোধিত</span>` : ""}
+              </td>
+            </tr>`).join("")}
+        </tbody>
+      </table>
+    </div>` : `<p class="p-gutter-md text-center text-light-on-surface-variant">কোনো রোগী পাওয়া যায়নি।</p>`;
+}
+
+function openModal(html) {
+  document.getElementById("modalBox").innerHTML = html;
+  const wrap = document.getElementById("modalWrap");
+  wrap.classList.remove("hidden");
+  wrap.classList.add("flex");
+}
+function closeModal() {
+  const wrap = document.getElementById("modalWrap");
+  wrap.classList.add("hidden");
+  wrap.classList.remove("flex");
+}
+document.getElementById("modalWrap").addEventListener("click", e => { if (e.target.id === "modalWrap") closeModal(); });
+
+function patientForm(id) {
+  const p = id ? DB.patients.find(x => x.id === id) : { name: "", father: "", village: "", address: "", mobile: "", note: "" };
+  openModal(`
+    <div class="flex items-center justify-between gap-gutter-sm mb-gutter-md">
+      <h2 class="font-headline text-headline-md text-light-primary">${id ? "রোগীর তথ্য সম্পাদনা" : "নতুন রোগী যুক্ত করুন"}</h2>
+      <button type="button" onclick="closeModal()" aria-label="বন্ধ করুন" class="w-8 h-8 rounded-full bg-light-surface-container flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-high"><span class="material-symbols-outlined text-title-md">close</span></button>
+    </div>
+    <div class="flex flex-col gap-gutter-sm">
+      <div><label class="block font-label text-label-lg text-light-on-surface mb-1">রোগীর নাম *</label><input id="f_name" value="${esc(p.name)}" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm"></div>
+      <div><label class="block font-label text-label-lg text-light-on-surface mb-1">পিতা / স্বামীর নাম</label><input id="f_father" value="${esc(p.father)}" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm"></div>
+      <div>
+        <label class="block font-label text-label-lg text-light-on-surface mb-1">গ্রাম / এলাকা</label>
+        <select id="f_villageSel" onchange="document.getElementById('f_villageNew').style.display=this.value==='__new__'?'block':'none'" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm">
+          <option value="">— গ্রাম সিলেক্ট করুন —</option>
+          ${DB.villages.map(v => `<option value="${esc(v)}" ${p.village === v ? "selected" : ""}>${esc(v)}</option>`).join("")}
+          ${p.village && !DB.villages.includes(p.village) ? `<option value="${esc(p.village)}" selected>${esc(p.village)}</option>` : ""}
+          <option value="__new__">+ নতুন গ্রাম যোগ করুন</option>
+        </select>
+        <input id="f_villageNew" placeholder="নতুন গ্রামের নাম লিখুন" style="display:none" class="w-full mt-2 rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm">
+      </div>
+      <div><label class="block font-label text-label-lg text-light-on-surface mb-1">ঠিকানা</label><input id="f_address" value="${esc(p.address)}" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm"></div>
+      <div><label class="block font-label text-label-lg text-light-on-surface mb-1">মোবাইল নম্বর</label><input id="f_mobile" inputmode="tel" value="${esc(p.mobile)}" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm"></div>
+      <div><label class="block font-label text-label-lg text-light-on-surface mb-1">অন্যান্য তথ্য</label><textarea id="f_note" rows="2" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm">${esc(p.note)}</textarea></div>
+      <div id="dupWarn"></div>
+      <div class="flex items-center gap-gutter-sm pt-gutter-sm">
+        <button type="button" class="flex-1 py-gutter-sm px-gutter-lg rounded-md bg-success text-on-success font-label text-label-lg hover:opacity-90" onclick="savePatient('${id || ""}')">সংরক্ষণ করুন</button>
+        <button type="button" class="py-gutter-sm px-gutter-lg rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg" onclick="closeModal()">বাতিল</button>
+      </div>
+    </div>`);
+}
+
+function savePatient(id) {
+  const name = document.getElementById("f_name").value.trim();
+  if (!name) return toast("রোগীর নাম লিখুন");
+  const vSel = document.getElementById("f_villageSel").value;
+  const village = vSel === "__new__" ? document.getElementById("f_villageNew").value.trim() : vSel;
+  const data = {
+    name,
+    father: document.getElementById("f_father").value.trim(),
+    village,
+    address: document.getElementById("f_address").value.trim(),
+    mobile: document.getElementById("f_mobile").value.trim(),
+    note: document.getElementById("f_note").value.trim()
+  };
+  if (!id) {
+    const dup = DB.patients.find(p => p.name.toLowerCase() === name.toLowerCase() && ((p.mobile && p.mobile === data.mobile) || p.father.toLowerCase() === data.father.toLowerCase()));
+    if (dup && !confirm(`একই নামের রোগী আগেই আছে: ${dup.name} (${dup.id}), বকেয়া ${tk(patientDue(dup))}।\nতবুও নতুন রোগী তৈরি করবেন?`)) return;
+    const nid = "P" + String(Math.max(0, ...DB.patients.map(p => +p.id.slice(1) || 0)) + 1).padStart(4, "0");
+    DB.patients.push({ id: nid, ...data, entries: [], createdAt: today() });
+    audit("নতুন রোগী", name + " (" + nid + ")");
+    currentPatient = nid;
+  } else {
+    Object.assign(DB.patients.find(p => p.id === id), data);
+    audit("রোগীর তথ্য সম্পাদনা", name);
+  }
+  if (data.village && !DB.villages.includes(data.village)) DB.villages.push(data.village);
+  save();
+  closeModal();
+  toast("সংরক্ষিত হয়েছে");
+  go("patient", currentPatient);
+}
+
+/* ---------- Patient ledger ---------- */
+function vPatient(el) {
+  const p = DB.patients.find(x => x.id === currentPatient);
+  if (!p) return vPatients(el);
+  let run = 0;
+  const rows = p.entries.map(e => { if (!e.voided) run += (+e.price || 0) - (+e.paid || 0); return { e, run }; });
+  const due = patientDue(p);
+  const totalBill = p.entries.filter(e => !e.voided).reduce((s, e) => s + (+e.price || 0), 0);
+  const totalPaid = p.entries.filter(e => !e.voided).reduce((s, e) => s + (+e.paid || 0), 0);
+
+  el.innerHTML = `
+  <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+    <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" class="noprint inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high" onclick="go('patients')">
+          <span class="material-symbols-outlined text-title-md">arrow_back</span> তালিকা
+        </button>
+        <div>
+          <h2 class="font-headline text-headline-lg text-light-on-surface">${esc(p.name)}</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            ${esc(p.father || "—")} · গ্রাম: ${esc(p.village || "—")} · মোবাইল: ${bn(p.mobile || "—")} · <span class="font-mono text-mono-sm">${p.id}</span>
+          </p>
+          ${p.sourceFile ? `<p class="font-body text-label-sm text-light-on-surface-variant">মূল ফাইল: ${esc(p.sourceFile)}${p.fileBalance != null && p.fileBalance !== due ? ` · <span class="inline-flex px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container">ফাইলের নামে ${tk(p.fileBalance)} — যাচাই প্রয়োজন</span>` : ""}</p>` : ""}
+        </div>
+      </div>
+      <div class="noprint flex flex-wrap items-center gap-gutter-xs">
+        <button type="button" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg" onclick="patientForm('${p.id}')"><span class="material-symbols-outlined text-title-md">edit</span> সম্পাদনা</button>
+        <button type="button" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg" onclick="window.print()"><span class="material-symbols-outlined text-title-md">print</span> প্রিন্ট</button>
+        <button type="button" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-md bg-light-error text-light-on-error font-label text-label-lg" onclick="deletePatient('${p.id}')"><span class="material-symbols-outlined text-title-md">delete</span> ডিলিট</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+      <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant">
+        <div class="font-label text-label-lg text-light-on-surface-variant">মোট বিল</div>
+        <div class="font-headline text-headline-md text-light-primary tabular-nums">${tk(totalBill)}</div>
+      </div>
+      <div class="p-gutter-md rounded-md bg-success-container/40 border border-success/20">
+        <div class="font-label text-label-lg text-on-success-container">মোট জমা</div>
+        <div class="font-headline text-headline-md text-success tabular-nums">${tk(totalPaid)}</div>
+      </div>
+      <div class="p-gutter-md rounded-md ${due > 0 ? 'bg-light-error-container/50 border border-light-error/20' : 'bg-success-container/40 border border-success/20'}">
+        <div class="font-label text-label-lg ${due > 0 ? 'text-light-on-error-container' : 'text-on-success-container'}">বর্তমান বকেয়া</div>
+        <div class="font-headline text-headline-md tabular-nums ${due > 0 ? 'text-light-error' : 'text-success'}">${tk(due)}</div>
+      </div>
+    </div>
+
+    <div class="noprint flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+      <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container" onclick="entryForm('${p.id}','bill')"><span class="material-symbols-outlined text-title-md">add_circle</span> নতুন বিল / ওষুধ</button>
+      <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-success text-on-success font-label text-label-lg hover:opacity-90" onclick="entryForm('${p.id}','payment')"><span class="material-symbols-outlined text-title-md">payments</span> টাকা জমা নিন</button>
+      <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-warning-container text-on-warning-container font-label text-label-lg" onclick="go('cards')"><span class="material-symbols-outlined text-title-md">mail</span> হালখাতা কার্ড</button>
+      <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg" onclick="exportPatientCSV('${p.id}')"><span class="material-symbols-outlined text-title-md">download</span> Excel (CSV)</button>
+    </div>
+  </div>
+
+  <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+    <h3 class="font-headline text-headline-md text-light-on-surface">আজীবন হিসাব (Lifetime Ledger)</h3>
+    <div class="w-full overflow-x-auto rounded-md border border-light-outline-variant">
+      <table class="w-full border-collapse text-left">
+        <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+          <tr>
+            <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-primary">তারিখ</th>
+            <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-primary">বিবরণ</th>
+            <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-primary text-right">বিল</th>
+            <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-primary text-right">জমা</th>
+            <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-primary text-right">চলতি বকেয়া</th>
+            <th class="px-gutter-md py-gutter-sm noprint"></th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-light-outline-variant">
+          ${rows.map(({ e, run }) => `
+            <tr class="${e.voided ? 'voided' : 'hover:bg-light-surface-container-low'}">
+              <td class="px-gutter-md py-gutter-sm font-body text-body-md tabular-nums whitespace-nowrap">${fmtDate(e.date)}</td>
+              <td class="px-gutter-md py-gutter-sm">
+                <div class="font-body text-body-md font-medium text-light-on-surface">${esc(e.desc)} ${e.voided ? '<span class="ml-1 px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">বাতিল</span>' : ""}</div>
+                ${e.note ? `<div class="font-body text-label-sm text-light-on-surface-variant">${esc(e.note)}</div>` : ""}
+                ${e.source ? `<div class="font-body text-label-sm text-light-on-surface-variant">${esc(e.source)}</div>` : ""}
+              </td>
+              <td class="px-gutter-md py-gutter-sm text-right font-body text-body-md tabular-nums whitespace-nowrap">${e.price ? tk(e.price) : "—"}</td>
+              <td class="px-gutter-md py-gutter-sm text-right font-body text-body-md font-semibold text-success tabular-nums whitespace-nowrap">${e.paid ? tk(e.paid) : "—"}</td>
+              <td class="px-gutter-md py-gutter-sm text-right font-title text-title-md font-bold tabular-nums whitespace-nowrap ${run > 0 ? 'text-light-error' : 'text-success'}">${tk(run)}</td>
+              <td class="px-gutter-md py-gutter-sm noprint text-right whitespace-nowrap">
+                ${e.voided ? "" : `<button type="button" class="px-2 py-1 rounded bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high font-label text-label-sm" onclick="entryForm('${p.id}','${e.type}','${e.id}')">সম্পাদনা</button>
+                <button type="button" class="px-2 py-1 rounded bg-light-error-container text-light-on-error-container font-label text-label-sm ml-1" onclick="voidEntry('${p.id}','${e.id}')">বাতিল</button>`}
+              </td>
+            </tr>`).join("")}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function deletePatient(pid) {
+  const p = DB.patients.find(x => x.id === pid);
+  if (!p) return;
+  openModal(`
+    <h2 class="font-headline text-headline-md text-light-error mb-2">রোগী ডিলিট করবেন?</h2>
+    <p class="font-body text-body-md mb-2"><b>${esc(p.name)}</b> (${p.id}) · গ্রাম: ${esc(p.village || "—")}<br>মোট এন্ট্রি: ${bn(p.entries.length)}টি · বর্তমান বকেয়া: <span class="font-bold text-light-error">${tk(patientDue(p))}</span></p>
+    <p class="font-body text-body-md text-light-error mb-3"><b>ডিলিট করলে এই রোগীর পুরো হিসাব মুছে যাবে এবং ফিরিয়ে আনা যাবে না।</b> নিশ্চিত হতে নিচে রোগীর নাম হুবহু লিখুন:</p>
+    <input id="delConfirmName" placeholder="${esc(p.name)}" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm mb-gutter-md">
+    <div class="flex gap-gutter-sm">
+      <button type="button" class="flex-1 py-gutter-sm px-gutter-lg rounded-md bg-light-error text-light-on-error font-label text-label-lg" onclick="confirmDeletePatient('${pid}')">হ্যাঁ, ডিলিট করুন</button>
+      <button type="button" class="py-gutter-sm px-gutter-lg rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg" onclick="closeModal()">বাতিল</button>
+    </div>`);
+}
+function confirmDeletePatient(pid) {
+  const p = DB.patients.find(x => x.id === pid);
+  if (document.getElementById("delConfirmName").value.trim() !== p.name) return toast("নাম মেলেনি — ডিলিট হয়নি");
+  DB.patients = DB.patients.filter(x => x.id !== pid);
+  audit("রোগী ডিলিট", p.name + " (" + pid + ")");
+  save(); closeModal(); toast("রোগী ডিলিট হয়েছে"); go("patients");
+}
+
+function entryForm(pid, type, eid) {
+  const p = DB.patients.find(x => x.id === pid);
+  const e = eid ? p.entries.find(x => x.id === eid) : { date: today(), desc: type === "payment" ? "টাকা জমা" : "ওষুধ / সেবা", price: "", paid: "", note: "" };
+  openModal(`
+    <div class="flex items-center justify-between mb-gutter-md">
+      <h2 class="font-headline text-headline-md text-light-primary">${eid ? "এন্ট্রি সম্পাদনা" : type === "payment" ? "টাকা জমা নিন" : "নতুন বিল / ওষুধ"}</h2>
+      <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined text-title-md">close</span></button>
+    </div>
+    <p class="font-body text-body-md mb-gutter-md"><b>${esc(p.name)}</b> · বর্তমান বকেয়া <span class="font-bold text-light-error tabular-nums">${tk(patientDue(p))}</span></p>
+    <div class="flex flex-col gap-gutter-sm">
+      <div><label class="block font-label text-label-lg mb-1">তারিখ</label><input type="date" id="e_date" value="${e.date || today()}" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm"></div>
+      <div><label class="block font-label text-label-lg mb-1">বিবরণ / ওষুধ</label><input id="e_desc" value="${esc(e.desc)}" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm"></div>
+      ${type === "bill" ? `<div><label class="block font-label text-label-lg mb-1">বিলের পরিমাণ (টাকা)</label><input type="number" id="e_price" inputmode="numeric" value="${e.price}" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm"></div>` : `<input type="hidden" id="e_price" value="0">`}
+      <div><label class="block font-label text-label-lg mb-1">${type === "payment" ? "জমার পরিমাণ (টাকা)" : "এখন জমা দিলে (টাকা, না দিলে ০)"}</label><input type="number" id="e_paid" inputmode="numeric" value="${e.paid}" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm"></div>
+      <div><label class="block font-label text-label-lg mb-1">নোট</label><input id="e_note" value="${esc(e.note || "")}" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm"></div>
+      <div class="flex gap-gutter-sm pt-gutter-sm">
+        <button type="button" class="flex-1 py-gutter-sm px-gutter-lg rounded-md bg-success text-on-success font-label text-label-lg" onclick="saveEntry('${pid}','${type}','${eid || ""}')">সংরক্ষণ করুন</button>
+        <button type="button" class="py-gutter-sm px-gutter-lg rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg" onclick="closeModal()">বাতিল</button>
+      </div>
+    </div>`);
+}
+function saveEntry(pid, type, eid) {
+  const p = DB.patients.find(x => x.id === pid);
+  const data = {
+    date: document.getElementById("e_date").value,
+    desc: document.getElementById("e_desc").value.trim() || "ওষুধ / সেবা",
+    price: +document.getElementById("e_price").value || 0,
+    paid: +document.getElementById("e_paid").value || 0,
+    note: document.getElementById("e_note").value.trim(),
+    type
+  };
+  if (!data.price && !data.paid) return toast("টাকার পরিমাণ লিখুন");
+  if (eid) { Object.assign(p.entries.find(x => x.id === eid), data); audit("এন্ট্রি সম্পাদনা", p.name); }
+  else { p.entries.push({ id: "tx-" + Date.now(), ...data, source: "অ্যাপে যোগ করা", voided: false }); audit(type === "payment" ? "টাকা জমা" : "নতুন বিল", `${p.name}: বিল ${data.price}, জমা ${data.paid}`); }
+  save(); closeModal(); toast("হিসাব আপডেট হয়েছে — নতুন বকেয়া " + tk(patientDue(p))); render();
+}
+function voidEntry(pid, eid) {
+  if (!confirm("এই এন্ট্রি বাতিল (void) করবেন? হিসাব থেকে বাদ যাবে, কিন্তু রেকর্ড থেকে যাবে।")) return;
+  const p = DB.patients.find(x => x.id === pid);
+  p.entries.find(x => x.id === eid).voided = true;
+  audit("এন্ট্রি বাতিল", p.name); save(); render();
+}
+
+/* ---------- Hal Khata sessions ---------- */
+function vHalkhata(el) {
+  el.innerHTML = `
+  <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+    <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div>
+        <h2 class="font-headline text-headline-lg text-light-on-surface">হালখাতা সেশন</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant">সেশন বন্ধ করলে সেই সময়ের বকেয়ার স্ন্যাপশট সংরক্ষিত থাকে; পরে টাকা জমা হলেও পুরনো সেশন বদলায় না।</p>
+      </div>
+      <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-success text-on-success font-label text-label-lg" onclick="sessionForm()"><span class="material-symbols-outlined text-title-md">add</span> নতুন সেশন</button>
+    </div>
+    ${DB.sessions.length ? `
+      <div class="w-full overflow-x-auto rounded-md border border-light-outline-variant">
+        <table class="w-full border-collapse text-left">
+          <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+            <tr>
+              <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-primary">সেশন</th>
+              <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-primary">হালখাতার তারিখ</th>
+              <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-primary">অবস্থা</th>
+              <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-primary text-right">মোট বকেয়া</th>
+              <th class="px-gutter-md py-gutter-sm"></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant">
+            ${DB.sessions.map(s => `
+              <tr class="hover:bg-light-surface-container-low">
+                <td class="px-gutter-md py-gutter-sm"><div class="font-title font-semibold text-light-on-surface">${esc(s.name)}</div><div class="font-body text-label-sm text-light-on-surface-variant">${fmtDate(s.start)} — ${fmtDate(s.end)}</div></td>
+                <td class="px-gutter-md py-gutter-sm tabular-nums">${fmtDate(s.date)}</td>
+                <td class="px-gutter-md py-gutter-sm"><span class="inline-flex px-2.5 py-0.5 rounded-full font-label text-label-sm ${s.status === 'চলমান' ? 'bg-success-container text-on-success-container' : 'bg-warning-container text-on-warning-container'}">${s.status}</span></td>
+                <td class="px-gutter-md py-gutter-sm text-right font-title font-bold text-light-error tabular-nums">${tk(s.snapshot ? s.snapshot.totalDue : totals().due)}</td>
+                <td class="px-gutter-md py-gutter-sm text-right whitespace-nowrap">
+                  ${s.status === "চলমান" ? `<button type="button" class="px-3 py-1 rounded bg-light-error text-light-on-error font-label text-label-sm" onclick="closeSession('${s.id}')">বন্ধ করুন</button>` : `<button type="button" class="px-3 py-1 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" onclick="reopenSession('${s.id}')">আবার খুলুন</button>`}
+                  <button type="button" class="px-3 py-1 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm ml-1" onclick="sessionReport('${s.id}')">রিপোর্ট</button>
+                  <button type="button" class="px-3 py-1 rounded bg-light-error-container text-light-on-error-container font-label text-label-sm ml-1" onclick="deleteSession('${s.id}')">ডিলিট</button>
+                </td>
+              </tr>`).join("")}
+          </tbody>
+        </table>
+      </div>` : `<p class="text-light-on-surface-variant">এখনো কোনো সেশন তৈরি হয়নি।</p>`}
+  </div>
+  <div id="sessReport"></div>`;
+}
+function sessionForm() {
+  openModal(`<h2 class="font-headline text-headline-md text-light-primary mb-gutter-md">নতুন হালখাতা সেশন</h2>
+  <div class="flex flex-col gap-gutter-sm">
+    <div><label class="block font-label text-label-lg mb-1">সেশনের নাম</label><input id="s_name" placeholder="যেমন: হালখাতা ১৪৩৩ (বৈশাখ)" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm"></div>
+    <div><label class="block font-label text-label-lg mb-1">হালখাতার তারিখ</label><input type="date" id="s_date" value="${today()}" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm"></div>
+    <div><label class="block font-label text-label-lg mb-1">শুরু তারিখ</label><input type="date" id="s_start" value="${today()}" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm"></div>
+    <div><label class="block font-label text-label-lg mb-1">শেষ তারিখ</label><input type="date" id="s_end" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm"></div>
+    <div class="flex gap-gutter-sm pt-gutter-sm"><button type="button" class="flex-1 py-gutter-sm rounded-md bg-success text-on-success font-label text-label-lg" onclick="saveSession()">তৈরি করুন</button><button type="button" class="py-gutter-sm px-gutter-lg rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg" onclick="closeModal()">বাতিল</button></div>
+  </div>`);
+}
+function saveSession() {
+  const name = document.getElementById("s_name").value.trim(); if (!name) return toast("সেশনের নাম লিখুন");
+  DB.sessions.forEach(s => { if (s.status === "চলমান") s.status = "বন্ধ"; });
+  DB.sessions.unshift({ id: "sess-" + Date.now(), name, date: document.getElementById("s_date").value, start: document.getElementById("s_start").value, end: document.getElementById("s_end").value, status: "চলমান", snapshot: null });
+  audit("হালখাতা সেশন তৈরি", name); save(); closeModal(); render();
+}
+function closeSession(id) {
+  if (!confirm("সেশন বন্ধ করলে বর্তমান বকেয়ার স্ন্যাপশট সংরক্ষিত হবে। নিশ্চিত?")) return;
+  const s = DB.sessions.find(x => x.id === id);
+  s.snapshot = { closedAt: today(), totalDue: totals().due, patients: DB.patients.map(p => ({ id: p.id, name: p.name, village: p.village, due: patientDue(p) })) };
+  s.status = "বন্ধ"; audit("হালখাতা সেশন বন্ধ", s.name); save(); render();
+}
+function reopenSession(id) { if (!confirm("সেশন আবার খুলবেন?")) return; const s = DB.sessions.find(x => x.id === id); s.status = "চলমান"; audit("হালখাতা সেশন পুনরায় খোলা", s.name); save(); render(); }
+function deleteSession(id) {
+  const s = DB.sessions.find(x => x.id === id); if (!s) return;
+  openModal(`<h2 class="font-headline text-headline-md text-light-error mb-2">সেশন ডিলিট করবেন?</h2>
+  <p class="mb-2"><b>${esc(s.name)}</b> · হালখাতার তারিখ: ${fmtDate(s.date)} · অবস্থা: ${s.status}</p>
+  <p class="text-light-error mb-4"><b>ডিলিট করলে এই সেশন ও তার সংরক্ষিত স্ন্যাপশট মুছে যাবে। রোগীদের হিসাব মুছবে না।</b></p>
+  <div class="flex gap-gutter-sm"><button type="button" class="flex-1 py-gutter-sm rounded-md bg-light-error text-light-on-error font-label text-label-lg" onclick="confirmDeleteSession('${id}')">হ্যাঁ, ডিলিট করুন</button><button type="button" class="py-gutter-sm px-gutter-lg rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg" onclick="closeModal()">বাতিল</button></div>`);
+}
+function confirmDeleteSession(id) {
+  const s = DB.sessions.find(x => x.id === id);
+  DB.sessions = DB.sessions.filter(x => x.id !== id);
+  audit("হালখাতা সেশন ডিলিট", s ? s.name : id); save(); closeModal(); toast("সেশন ডিলিট হয়েছে"); render();
+}
+function sessionReport(id) {
+  const s = DB.sessions.find(x => x.id === id);
+  const rows = s.snapshot ? s.snapshot.patients : DB.patients.map(p => ({ name: p.name, village: p.village, due: patientDue(p) }));
+  document.getElementById("sessReport").innerHTML = `<div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+    <div class="flex items-center justify-between"><h3 class="font-headline text-headline-md">${esc(s.name)} — গ্রামভিত্তিক বকেয়া রিপোর্ট</h3><button type="button" class="noprint px-gutter-md py-gutter-xs rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg" onclick="window.print()">প্রিন্ট / PDF</button></div>
+    ${[...new Set(rows.map(r => r.village || "—"))].map(v => `
+      <div>
+        <h4 class="font-title text-title-md text-light-primary mb-2">${esc(v)} — মোট ${tk(rows.filter(r => (r.village || "—") === v).reduce((a, r) => a + r.due, 0))}</h4>
+        <table class="w-full border-collapse border border-light-outline-variant text-left"><thead class="bg-light-surface-container-low"><tr><th class="px-3 py-2 border-b">রোগী</th><th class="px-3 py-2 border-b text-right">বকেয়া</th></tr></thead>
+        <tbody class="divide-y divide-light-outline-variant">${rows.filter(r => (r.village || "—") === v && r.due > 0).sort((a, b) => b.due - a.due).map(r => `<tr><td class="px-3 py-2">${esc(r.name)}</td><td class="px-3 py-2 text-right font-bold text-light-error tabular-nums">${tk(r.due)}</td></tr>`).join("")}</tbody></table>
+      </div>`).join("")}
+  </div>`;
+}
+
+/* ---------- Hal Khata cards ---------- */
+let lastMadeCards = [], lastCardTpl = "", lastCardLayout = "2";
+function vCards(el) {
+  el.innerHTML = `
+  <div class="noprint bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+    <h2 class="font-headline text-headline-lg text-light-on-surface">হালখাতা কার্ড তৈরি</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-sm items-center">
+      <select id="cardSess" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm">${DB.sessions.length ? DB.sessions.map(s => `<option value="${s.id}">${esc(s.name)} (${fmtDate(s.date)})</option>`).join("") : '<option value="">কোনো সেশন নেই — আগে সেশন তৈরি করুন</option>'}</select>
+      <select id="cardTpl" onchange="cardTplChanged(this.value)" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm"><option value="" ${lastCardTpl===""?"selected":""}>সোনালি ডিজাইন</option><option value="blue" ${lastCardTpl==="blue"?"selected":""}>নীল ডিজাইন</option><option value="green" ${lastCardTpl==="green"?"selected":""}>সবুজ ডিজাইন</option><option value="bw" ${lastCardTpl==="bw"?"selected":""}>সাদা-কালো (B/W)</option></select>
+      <label class="inline-flex items-center gap-2 font-label text-label-lg"><input type="checkbox" id="cardOnlyDue" checked class="rounded text-light-primary"> শুধু বকেয়া রোগী</label>
+    </div>
+    <div class="flex flex-col sm:flex-row gap-gutter-sm">
+      <input id="cardQ" placeholder="নাম দিয়ে খুঁজুন" oninput="cardList()" class="flex-1 rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm">
+      <select id="cardVillage" onchange="cardList()" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm"><option value="">সব গ্রাম</option>${DB.villages.map(v => `<option>${esc(v)}</option>`).join("")}</select>
+      <button type="button" class="px-gutter-md py-gutter-sm rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg" onclick="selectAllCards(true)">সবাইকে সিলেক্ট</button>
+    </div>
+    <div class="flex flex-wrap items-center gap-gutter-sm">
+      <label class="inline-flex items-center gap-2 font-label text-label-lg">প্রতি A4 পেজে কার্ড:
+        <select id="cardLayout" class="rounded-md border border-light-outline-variant px-gutter-sm py-1">
+          <option value="1">১টি (বড় কার্ড)</option><option value="2" selected>২টি</option><option value="3">৩টি</option><option value="4">৪টি</option><option value="6">৬টি (ছোট কার্ড)</option>
+        </select>
+      </label>
+      <button type="button" class="px-gutter-lg py-gutter-sm rounded-md bg-warning text-on-warning font-label text-label-lg" onclick="makeCards()">কার্ড তৈরি করুন</button>
+      <button type="button" class="px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg" onclick="window.print()">প্রিন্ট / PDF (A4)</button>
+      <button type="button" class="px-gutter-md py-gutter-sm rounded-md bg-success text-on-success font-label text-label-lg" onclick="downloadCardsZip()">সব কার্ড ZIP ডাউনলোড</button>
+      <button type="button" class="px-gutter-md py-gutter-sm rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg" onclick="downloadAllCardsHTML()">এক ফাইলে ডাউনলোড</button>
+    </div>
+    <div id="cardPick" class="max-h-64 overflow-y-auto border border-light-outline-variant rounded-md divide-y divide-light-outline-variant"></div>
+  </div>
+  <div id="cardOut">${DB.cards.length ? `<div class="noprint bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md"><b>আগে তৈরি কার্ড: ${bn(DB.cards.length)}টি</b></div>` : ""}</div>`;
+  cardList();
+}
+function cardList() {
+  const q = (document.getElementById("cardQ").value || "").toLowerCase(), v = document.getElementById("cardVillage").value, od = document.getElementById("cardOnlyDue").checked;
+  const list = DB.patients.map(p => ({ p, d: patientDue(p) })).filter(({ p, d }) => (!od || d > 0) && (!v || p.village === v) && (!q || p.name.toLowerCase().includes(q))).sort((a, b) => b.d - a.d);
+  document.getElementById("cardPick").innerHTML = list.length ? list.map(({ p, d }) => `
+    <label class="flex items-center justify-between px-gutter-md py-gutter-sm hover:bg-light-surface-container-low cursor-pointer">
+      <span class="flex items-center gap-gutter-sm"><input type="checkbox" class="cardSel rounded text-light-primary" value="${p.id}"> <b>${esc(p.name)}</b> · <span class="text-light-on-surface-variant">${esc(p.village || "")}</span></span>
+      <span class="font-bold text-light-error tabular-nums">${tk(d)}</span>
+    </label>`).join("") : `<p class="p-gutter-md text-light-on-surface-variant">কোনো রোগী নেই</p>`;
+}
+function selectAllCards(on) { document.querySelectorAll(".cardSel").forEach(c => c.checked = on); }
+function cardHTML(c, tpl) {
+  return `<div class="halkhataCard ${tpl}"><div class="hk-inner">
+    <svg class="hk-corner hk-tl" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 24V8C2 4.686 4.686 2 8 2H24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="8" cy="8" r="2.5" fill="currentColor"/></svg><svg class="hk-corner hk-tr" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 24V8C2 4.686 4.686 2 8 2H24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="8" cy="8" r="2.5" fill="currentColor"/></svg><svg class="hk-corner hk-bl" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 24V8C2 4.686 4.686 2 8 2H24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="8" cy="8" r="2.5" fill="currentColor"/></svg><svg class="hk-corner hk-br" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 24V8C2 4.686 4.686 2 8 2H24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="8" cy="8" r="2.5" fill="currentColor"/></svg>
+    <div class="hk-bismillah">বিসমিল্লাহির রাহমানির রাহিম</div>
+    <div class="hk-banner"><div class="hk-emblem"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#FFFFFF" stroke-width="2"/><path d="M12 7V17M7 12H17" stroke="#FDE68A" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+    <div><div class="hk-title">${esc(DB.clinic.name)}</div><div class="hk-sub">${esc(DB.clinic.doctor)} · ${esc(DB.clinic.address)}${DB.clinic.phone ? " · " + bn(DB.clinic.phone) : ""}</div></div></div>
+    <div class="hk-occasion"><span class="hk-badge">✦ শুভ হালখাতা ✦</span></div>
+    <div class="hk-name">সম্মানিত ${esc(c.name)}</div>
+    ${c.father ? `<div class="hk-guardian">(${esc(c.father)})</div>` : ""}
+    <p class="hk-invite">${esc(DB.clinic.cardText)}</p>
+    <div class="hk-due"><div class="hk-due-label">পূর্বের হিসাব অনুযায়ী মোট বকেয়া</div><div class="hk-due-amount">${tk(c.due)}</div></div>
+    <div class="hk-meta"><div><span class="hk-meta-label">হালখাতার তারিখ</span><span class="hk-meta-value">${fmtDate(c.date)}${c.session ? " · " + esc(c.session) : ""}</span></div>
+    <div><span class="hk-meta-label">এলাকা / ঠিকানা</span><span class="hk-meta-value">${esc(c.address || c.village || "—")}</span></div></div>
+    <div class="hk-footer"><div class="hk-closing">বিনীত শুভেচ্ছান্তে,<br><span class="hk-brand">${esc(DB.clinic.name)}</span></div>
+    <div class="hk-sign">${DB.clinic.signature ? `<img src="${DB.clinic.signature}" alt="স্বাক্ষর">` : ""}স্বাক্ষর / সীলমোহর</div></div>
+  </div></div>`;
+}
+function standaloneCardsHTML(cards, tpl, layout, title) {
+  return `<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>${esc(title)}</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla&family=Noto+Sans+Bengali:wght@400;700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{font-family:"Noto Sans Bengali","Tiro Bangla",sans-serif;margin:0}
+    /* Halkhata Card — user design sample */
+.halkhataCard,.halkhataCard *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.halkhataCard{--hk-p:#00374E;--hk-g:#B8860B;--hk-t:#0F766E;position:relative;background:linear-gradient(180deg,#FFFDF7,#fff 55%,#F8FAFC);border:3px solid var(--hk-p);border-radius:18px;padding:10px;box-shadow:0 12px 32px rgba(0,55,78,.12);overflow:hidden;page-break-inside:avoid;color:#0F172A;font-family:"Noto Sans Bengali","Tiro Bangla",sans-serif;text-align:center}
+.halkhataCard.blue{--hk-p:#0B4F6C;--hk-g:#1D4ED8;--hk-t:#0369A1}
+.halkhataCard.green{--hk-p:#14532D;--hk-g:#15803D;--hk-t:#0F766E}
+    .halkhataCard.bw{--hk-p:#111;--hk-g:#333;--hk-t:#444;background:#fff}.halkhataCard.bw .hk-inner{background:#fff}.halkhataCard.bw .hk-bismillah{color:#111}.halkhataCard.bw .hk-badge{background:#fff;color:#111;border-color:#111}.halkhataCard.bw .hk-due{background:#fff;border-color:#111}.halkhataCard.bw .hk-due-label,.halkhataCard.bw .hk-due-amount{color:#111}.halkhataCard.bw .hk-meta{background:#fff;border-color:#999}.halkhataCard.bw .hk-sub{color:#eee}.hk-sign img{max-height:44px;max-width:150px;display:block;margin:0 auto 2px;object-fit:contain}.layout3 .hk-sign img,.layout6 .hk-sign img{max-height:26px}
+.hk-inner{box-sizing:border-box;position:relative;border:2px solid var(--hk-g);border-radius:12px;padding:16px 20px 14px;height:100%;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(circle at top right,rgba(254,243,199,.42),transparent 45%),radial-gradient(circle at bottom left,rgba(209,250,229,.38),transparent 45%),#fff}
+.hk-corner{position:absolute;width:24px;height:24px;color:var(--hk-g);pointer-events:none}
+.hk-tl{top:5px;left:5px}.hk-tr{top:5px;right:5px;transform:scaleX(-1)}.hk-bl{bottom:5px;left:5px;transform:scaleY(-1)}.hk-br{bottom:5px;right:5px;transform:scale(-1,-1)}
+.hk-bismillah{font-family:"Tiro Bangla",serif;font-size:15px;font-weight:700;color:#92400E;margin-bottom:8px}
+.hk-banner{display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(135deg,var(--hk-p),var(--hk-t));color:#fff;border-radius:12px;padding:10px 16px;border-bottom:4px solid var(--hk-g);text-align:left}
+.hk-emblem{width:42px;height:42px;border-radius:10px;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hk-title{font-family:"Tiro Bangla",serif;font-size:26px;font-weight:700;line-height:1.15}
+.hk-sub{font-size:13px;color:#E0F2FE;margin-top:2px}
+.hk-occasion{display:flex;justify-content:center;margin:10px 0 8px}
+.hk-badge{display:inline-flex;background:#FEF3C7;color:#78350F;border:2px solid #D97706;border-radius:999px;padding:3px 20px;font-family:"Tiro Bangla",serif;font-size:18px;font-weight:700}
+.hk-name{font-size:19px;font-weight:800;color:var(--hk-p);line-height:1.35}
+.hk-guardian{font-size:14px;font-weight:600;color:#334155}
+.hk-invite{font-family:"Tiro Bangla",serif;font-size:15px;line-height:1.5;color:#1E293B;margin:6px auto 0;max-width:540px}
+.hk-due{margin:8px auto 10px;max-width:440px;width:100%;background:#FEF2F2;border:2px solid #DC2626;border-radius:14px;padding:8px 16px;box-shadow:inset 0 0 0 3px #fff}
+.hk-due-label{font-size:14px;font-weight:700;color:#7F1D1D}
+.hk-due-amount{font-size:34px;font-weight:800;color:#B91C1C;line-height:1.2}
+.hk-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#F1F5F9;border:1.5px solid #CBD5E1;border-radius:10px;padding:8px 12px;margin-bottom:10px;text-align:left}
+.hk-meta-label{display:block;font-size:12px;font-weight:700;color:#475569}
+.hk-meta-value{font-size:14px;font-weight:700;color:#0F172A}
+.hk-footer{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding-top:8px;border-top:1.5px dashed #CBD5E1;text-align:left}
+.hk-closing{font-size:14px;color:#334155;line-height:1.4}
+.hk-brand{font-family:"Tiro Bangla",serif;font-size:17px;font-weight:700;color:var(--hk-p)}
+.hk-sign{text-align:center;min-width:140px;border-top:1.5px solid #475569;padding-top:4px;font-size:12px;font-weight:600;color:#475569}
+.cardsGrid{display:grid;gap:16px}
+.cardsGrid.layout1,.cardsGrid.layout2,.cardsGrid.layout3{grid-template-columns:1fr}
+.cardsGrid.layout4,.cardsGrid.layout6{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media print{
+  header,nav,.noprint{display:none!important}
+  @page{size:A4;margin:8mm}
+  body{background:#fff!important}
+  main{padding:0!important;max-width:100%!important}
+  .cardsGrid{gap:4mm}
+  .halkhataCard{box-shadow:none;margin:0}
+  .cardsGrid.layout1 .halkhataCard{height:281mm}
+  .cardsGrid.layout2 .halkhataCard,.cardsGrid.layout4 .halkhataCard{height:138.5mm}
+  .cardsGrid.layout3 .halkhataCard,.cardsGrid.layout6 .halkhataCard{height:91mm;padding:6px}
+  .layout3 .hk-inner,.layout6 .hk-inner{padding:8px 14px 14px;justify-content:flex-start}
+  .layout3 .hk-bismillah,.layout6 .hk-bismillah{font-size:12px;margin-bottom:4px}
+  .layout3 .hk-banner,.layout6 .hk-banner{padding:5px 10px;gap:8px}
+  .layout3 .hk-emblem,.layout6 .hk-emblem{width:24px;height:24px}
+  .layout3 .hk-title{font-size:18px}.layout6 .hk-title{font-size:15px}
+  .layout3 .hk-sub,.layout6 .hk-sub{font-size:11px}
+  .layout3 .hk-occasion,.layout6 .hk-occasion{margin:5px 0 4px}
+  .layout3 .hk-badge{font-size:13px;padding:0 12px}.layout6 .hk-badge{font-size:11px;padding:0 10px}
+  .layout3 .hk-name{font-size:15px}.layout6 .hk-name{font-size:12px}
+  .layout3 .hk-guardian,.layout6 .hk-guardian{font-size:11px}
+  .layout3 .hk-invite{font-size:12px;line-height:1.4}.layout6 .hk-invite{font-size:10px;line-height:1.25}
+  .layout3 .hk-due,.layout6 .hk-due{margin:4px auto 5px;padding:3px 10px}
+  .layout3 .hk-due-amount{font-size:23px}.layout6 .hk-due-amount{font-size:18px}
+  .layout3 .hk-due-label,.layout6 .hk-due-label{font-size:11px}
+  .layout3 .hk-meta,.layout6 .hk-meta{padding:3px 8px;margin-bottom:3px}
+  .layout3 .hk-meta-value{font-size:12px}.layout6 .hk-meta-value{font-size:11px}
+  .layout3 .hk-footer,.layout6 .hk-footer{padding-top:3px;margin-top:auto}
+  .layout3 .hk-closing{font-size:12px;line-height:1.4}.layout6 .hk-closing{font-size:10px;line-height:1.3}
+  .layout3 .hk-brand{font-size:14px}.layout6 .hk-brand{font-size:11px}
+  .layout3 .hk-sign,.layout6 .hk-sign{min-width:100px;font-size:10px}
+  .layout4 .hk-title{font-size:20px}.layout4 .hk-due-amount{font-size:26px}.layout4 .hk-invite{font-size:13px}
+}
+</style></head><body><div class="cardsGrid layout${layout}">${cards.map(c => cardHTML(c, tpl)).join("\n")}</div>
+<script>window.onload=()=>setTimeout(()=>window.print(),400)<\/script></body></html>`;
+}
+function makeCards() {
+  const ids = [...document.querySelectorAll(".cardSel:checked")].map(c => c.value);
+  if (!ids.length) return toast("আগে রোগী সিলেক্ট করুন");
+  const sess = DB.sessions.find(s => s.id === document.getElementById("cardSess").value);
+  lastCardTpl = document.getElementById("cardTpl").value;
+  lastCardLayout = document.getElementById("cardLayout").value;
+  lastMadeCards = ids.map(id => {
+    const p = DB.patients.find(x => x.id === id);
+    const snap = { patientId: p.id, name: p.name, father: p.father, address: p.address, village: p.village, session: sess ? sess.name : "", date: sess ? sess.date : today(), due: patientDue(p), generatedAt: new Date().toISOString() };
+    DB.cards.unshift(snap); return snap;
+  });
+  audit("হালখাতা কার্ড তৈরি", bn(lastMadeCards.length) + "টি"); save();
+  renderCardsOut();
+  toast(bn(lastMadeCards.length) + "টি কার্ড তৈরি হয়েছে");
+}
+function renderCardsOut() {
+  document.getElementById("cardOut").innerHTML = `
+    <div class="noprint bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md mb-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+      <b>${bn(lastMadeCards.length)}টি কার্ড তৈরি · প্রতি A4 পেজে ${bn(lastCardLayout)}টি</b>
+      <div class="flex flex-wrap gap-gutter-xs">
+        <button type="button" class="px-3 py-1.5 rounded-md bg-success text-on-success font-label text-label-sm" onclick="downloadCardsZip()">ZIP ডাউনলোড</button>
+        <button type="button" class="px-3 py-1.5 rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" onclick="downloadAllCardsHTML()">এক ফাইলে ডাউনলোড</button>
+        <button type="button" class="px-3 py-1.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm" onclick="window.print()">প্রিন্ট / PDF</button>
+      </div>
+    </div>
+    <div class="cardsGrid layout${lastCardLayout}">
+      ${lastMadeCards.map((c, i) => `<div>${cardHTML(c, lastCardTpl)}<button type="button" class="noprint w-full mt-2 py-2 rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg" onclick="downloadSingleCard(${i})">${esc(c.name)}-এর কার্ড ডাউনলোড</button></div>`).join("")}
+    </div>`;
+}
+function downloadSingleCard(i) { const c = lastMadeCards[i]; if (!c) return; download(`halkhata-card-${c.patientId}-${c.name}.html`, standaloneCardsHTML([c], lastCardTpl, "1", "হালখাতা কার্ড — " + c.name), "text/html;charset=utf-8"); }
+function downloadAllCardsHTML() { if (!lastMadeCards.length) return toast("আগে কার্ড তৈরি করুন"); const v = [...new Set(lastMadeCards.map(c => c.village).filter(Boolean))]; const l = v.length === 1 ? v[0] : "সব-গ্রাম"; download(`halkhata-cards-${l}-${today()}.html`, standaloneCardsHTML(lastMadeCards, lastCardTpl, lastCardLayout, "হালখাতা কার্ড — " + l), "text/html;charset=utf-8"); }
+async function downloadCardsZip() {
+  if (!lastMadeCards.length) return toast("আগে কার্ড তৈরি করুন");
+  try {
+    await loadJSZip();
+    const zip = new JSZip();
+    const v = [...new Set(lastMadeCards.map(c => c.village).filter(Boolean))];
+    const label = v.length === 1 ? v[0] : "সব-গ্রাম";
+    lastMadeCards.forEach(c => { const f = c.village ? zip.folder(c.village) : zip; f.file(`halkhata-card-${c.patientId}-${c.name}.html`, standaloneCardsHTML([c], lastCardTpl, "1", "হালখাতা কার্ড — " + c.name)); });
+    zip.file(`সব-কার্ড-একসঙ্গে-A4-প্রতি-পেজে-${lastCardLayout}টি.html`, standaloneCardsHTML(lastMadeCards, lastCardTpl, lastCardLayout, "হালখাতা কার্ড — " + label));
+    const blob = await zip.generateAsync({ type: "blob" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `halkhata-cards-${label}-${today()}.zip`; a.click();
+    toast("ZIP ডাউনলোড হয়েছে");
+  } catch (e) { toast("ZIP হয়নি — এক ফাইলে ডাউনলোড হচ্ছে"); downloadAllCardsHTML(); }
+}
+
+/* ---------- Excel import ---------- */
+let importPreview = [];
+function vImport(el) {
+  el.innerHTML = `
+  <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+    <h2 class="font-headline text-headline-lg text-light-on-surface">Excel Import Center</h2>
+    <p class="text-body-md text-light-on-surface-variant">গ্রাম অনুযায়ী ফোল্ডার থাকলে পুরো ফোল্ডারটাই সিলেক্ট করুন — সাব-ফোল্ডারের নাম নিজে থেকে গ্রাম হিসেবে বসে যাবে। প্রিভিউ দেখে অনুমোদন না দিলে কিছুই যোগ হবে না।</p>
+    <div>
+      <label class="block font-label text-label-lg mb-1">কোন গ্রামের আন্ডারে ঢুকবে?</label>
+      <select id="impTargetVillage" onchange="document.getElementById('impTargetVillageNew').style.display=this.value==='__new__'?'block':'none'" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm">
+        <option value="__auto__">অটো — সাব-ফোল্ডারের নাম অনুযায়ী গ্রাম হবে</option>
+        ${DB.villages.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join("")}
+        <option value="__new__">+ নতুন গ্রাম তৈরি করুন</option>
+      </select>
+      <input id="impTargetVillageNew" placeholder="নতুন গ্রামের নাম লিখুন" style="display:none" class="w-full mt-2 rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm">
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+      <div class="p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-low"><label class="block font-label text-label-lg mb-2">১) পুরো ফোল্ডার</label><input type="file" id="impFolder" webkitdirectory directory multiple class="w-full text-label-sm"></div>
+      <div class="p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-low"><label class="block font-label text-label-lg mb-2">২) Excel ফাইল (.xls/.xlsx)</label><input type="file" id="impFiles" accept=".xls,.xlsx" multiple class="w-full text-label-sm"></div>
+      <div class="p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-low"><label class="block font-label text-label-lg mb-2">৩) ZIP ফাইল</label><input type="file" id="impZip" accept=".zip" class="w-full text-label-sm"></div>
+    </div>
+    <div><button type="button" class="px-gutter-lg py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg" onclick="previewImport()">প্রিভিউ দেখুন</button></div>
+    <div id="impOut"></div>
+  </div>
+  <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm">
+    <h3 class="font-headline text-headline-md mb-2">আমদানির ইতিহাস</h3>
+    ${DB.audit.filter(a => a.action.includes("Import") || a.action.includes("আমদানি")).map(a => `<p class="text-body-md py-1 border-b border-light-outline-variant">${esc(a.at)} — <b>${esc(a.action)}</b>: ${esc(a.detail)}</p>`).join("") || `<p class="text-light-on-surface-variant">কোনো আমদানি ইতিহাস নেই।</p>`}
+  </div>`;
+}
+function loadSheetJS() { return new Promise((res, rej) => { if (window.XLSX) return res(); const s = document.createElement("script"); s.src = "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"; s.onload = res; s.onerror = () => rej(new Error("SheetJS লোড হয়নি")); document.head.appendChild(s); }); }
+function villageFromPath(path) { const parts = (path || "").split("/").filter(Boolean); return parts.length >= 2 ? parts[parts.length - 2] : ""; }
+function loadJSZip() { return new Promise((res, rej) => { if (window.JSZip) return res(); const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"; s.onload = res; s.onerror = () => rej(new Error("JSZip লোড হয়নি")); document.head.appendChild(s); }); }
+async function collectImportFiles() {
+  const out = [];
+  [...(document.getElementById("impFolder")?.files || []), ...(document.getElementById("impFiles")?.files || [])].forEach(f => {
+    if (/\.(xls|xlsx)$/i.test(f.name)) out.push({ name: f.name, path: f.webkitRelativePath || f.name, getBuffer: () => f.arrayBuffer() });
+  });
+  const zipFile = document.getElementById("impZip")?.files?.[0];
+  if (zipFile) {
+    await loadJSZip();
+    const zip = await JSZip.loadAsync(await zipFile.arrayBuffer());
+    for (const path of Object.keys(zip.files)) {
+      const entry = zip.files[path];
+      if (!entry.dir && /\.(xls|xlsx)$/i.test(path) && !path.includes("__MACOSX")) out.push({ name: path.split("/").pop(), path, getBuffer: () => entry.async("arraybuffer") });
+    }
+  }
+  return out;
+}
+async function previewImport() {
+  const files = await collectImportFiles().catch(e => { toast(e.message); return []; });
+  if (!files.length) return toast("ফোল্ডার / Excel ফাইল / ZIP সিলেক্ট করুন");
+  const tvSel = document.getElementById("impTargetVillage")?.value || "__auto__";
+  let targetVillage = "";
+  if (tvSel === "__new__") { targetVillage = document.getElementById("impTargetVillageNew").value.trim(); if (!targetVillage) return toast("নতুন গ্রামের নাম লিখুন"); }
+  else if (tvSel !== "__auto__") targetVillage = tvSel;
+  const out = document.getElementById("impOut"); out.innerHTML = "পড়া হচ্ছে…";
+  try { await loadSheetJS(); } catch (e) { out.innerHTML = `<p class="text-light-error">${esc(e.message)}</p>`; return; }
+  importPreview = [];
+  for (const f of files) {
+    const buf = await f.getBuffer(); const wb = XLSX.read(buf, { type: "array", cellDates: true });
+    const ws = wb.Sheets[wb.SheetNames[0]]; const rows = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true });
+    let hi = rows.findIndex(r => r && r.some(c => String(c).trim().toUpperCase() === "PRICE")); if (hi < 0) hi = 3;
+    const names = [], entries = [];
+    rows.slice(hi + 1).forEach((r, i) => {
+      const name = r[1], med = r[2], date = r[3], price = r[4], paid = r[5];
+      if (name && String(name).trim()) names.push(String(name).trim());
+      if ([med, date, price, paid].some(v => v !== undefined && v !== "")) {
+        let d = "";
+        if (date instanceof Date) d = date.toISOString().slice(0, 10);
+        else if (typeof date === "number") { const dt = XLSX.SSF.parse_date_code(date); if (dt) d = `${dt.y}-${String(dt.m).padStart(2, "0")}-${String(dt.d).padStart(2, "0")}`; }
+        entries.push({ id: "tx-" + Date.now() + "-" + i, date: d, desc: med ? String(med) : "ওষুধ / সেবা", price: +price || 0, paid: +paid || 0, type: "bill", source: `${f.name} · ${wb.SheetNames[0]} · Row ${hi + 2 + i}`, voided: false });
+      }
+    });
+    const due = entries.reduce((s, e) => s + e.price - e.paid, 0);
+    const m = f.name.match(/TK[=\-](\d+)/i); const fileBal = m ? +m[1] : null;
+    const warn = [];
+    if (fileBal !== null && fileBal !== due) warn.push(`ফাইলের নামে ${tk(fileBal)}, খাতার হিসাব ${tk(due)}, পার্থক্য ${tk(Math.abs(fileBal - due))}`);
+    const dup = DB.patients.find(p => names[0] && p.name.toLowerCase() === names[0].toLowerCase());
+    if (dup) warn.push(`একই নামের রোগী আগেই আছে (${dup.id})`);
+    importPreview.push({ file: f.name, path: f.path, village: targetVillage || villageFromPath(f.path), name: names[0] || f.name, father: names.slice(1).join(" "), entries, due, fileBal, warn });
+  }
+  const _vc={}; importPreview.forEach(x=>{_vc[x.village||"গ্রাম নেই"]=(_vc[x.village||"গ্রাম নেই"]||0)+1});
+  out.innerHTML = `<h3 class="font-headline text-headline-md mb-2">প্রিভিউ — মোট ${bn(importPreview.length)}টি ফাইল</h3>
+  <p class="text-body-md text-light-on-surface-variant mb-3">গ্রাম অনুযায়ী: ${Object.entries(_vc).map(([v,c])=>esc(v)+": "+bn(c)+" জন").join(" · ")}</p>
+  <div class="flex gap-2 mb-4"><select id="bulkVillage" class="flex-1 rounded-md border border-light-outline-variant px-3 py-2"><option value="">— সবার জন্য গ্রাম সিলেক্ট করুন —</option>${DB.villages.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join("")}</select><button type="button" class="px-4 py-2 rounded-md bg-light-secondary-container font-label text-label-lg" onclick="applyBulkVillage()">সবার গ্রাম বদলান</button></div>
+  <div class="flex flex-col gap-3 mb-4">${importPreview.map((x, i) => `<div class="p-gutter-md rounded-md border border-light-outline-variant"><label class="flex items-start gap-2"><input type="checkbox" class="impSel mt-1" value="${i}" checked><div><b>${esc(x.name)}</b> · ${bn(x.entries.length)} এন্ট্রি · বকেয়া <span class="text-light-error font-bold">${tk(x.due)}</span><br><input class="impVillage mt-1 rounded border px-2 py-1 text-label-sm" data-i="${i}" value="${esc(x.village)}" placeholder="গ্রাম">${x.warn.length ? `<div class="mt-1 text-on-warning-container bg-warning-container px-2 py-1 rounded text-label-sm">${x.warn.map(esc).join("<br>")}</div>` : ""}</div></label></div>`).join("")}</div>
+  <button type="button" class="px-gutter-lg py-gutter-sm rounded-md bg-success text-on-success font-label text-label-lg" onclick="approveImport()">সিলেক্ট করা ফাইল Import করুন</button>`;
+}
+function applyBulkVillage() { const v = document.getElementById("bulkVillage").value; if (!v) return toast("আগে গ্রাম সিলেক্ট করুন"); document.querySelectorAll(".impVillage").forEach(inp => inp.value = v); toast("সবার গ্রাম ‘" + v + "’ করা হয়েছে"); }
+function approveImport() {
+  const idx = [...document.querySelectorAll(".impSel:checked")].map(c => +c.value); if (!idx.length) return toast("কিছু সিলেক্ট করা হয়নি");
+  idx.forEach(i => {
+    const x = importPreview[i];
+    const nid = "P" + String(Math.max(0, ...DB.patients.map(p => +p.id.slice(1) || 0)) + 1).padStart(4, "0");
+    const vil = (document.querySelector(`.impVillage[data-i="${i}"]`)?.value || x.village || "").trim();
+    if (vil && !DB.villages.includes(vil)) DB.villages.push(vil);
+    DB.patients.push({ id: nid, name: x.name, father: x.father, village: vil, address: "", mobile: "", note: "", sourceFile: x.file, fileBalance: x.fileBal, entries: x.entries, createdAt: today() });
+    audit("Excel Import", `${x.path || x.file}: ${x.name} (${vil})`);
+  });
+  save(); toast("Import সম্পন্ন হয়েছে"); go("patients");
+}
+
+/* ---------- Reports / export ---------- */
+function download(name, content, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + content], { type: type || "text/csv;charset=utf-8" })); a.download = name; a.click(); }
+const csvCell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+function exportAllCSV() {
+  let rows = [["রোগী ID", "রোগীর নাম", "পিতা/স্বামী", "গ্রাম", "মোবাইল", "তারিখ", "বিবরণ", "বিল", "জমা", "চলতি বকেয়া"]];
+  DB.patients.forEach(p => { let run = 0; p.entries.forEach(e => { if (e.voided) return; run += e.price - e.paid; rows.push([p.id, p.name, p.father, p.village, p.mobile, e.date, e.desc, e.price, e.paid, run]); }); });
+  download("shastha-niloy-all-patients.csv", rows.map(r => r.map(csvCell).join(",")).join("\n")); toast("Excel (CSV) ডাউনলোড হয়েছে");
+}
+function exportPatientCSV(id) {
+  const p = DB.patients.find(x => x.id === id); let run = 0;
+  let rows = [["তারিখ", "বিবরণ", "বিল", "জমা", "চলতি বকেয়া"]];
+  p.entries.forEach(e => { if (e.voided) return; run += e.price - e.paid; rows.push([e.date, e.desc, e.price, e.paid, run]); });
+  download(p.id + "-" + p.name + ".csv", rows.map(r => r.map(csvCell).join(",")).join("\n"));
+}
+let lastReport = null;
+function vReports(el) {
+  const t = totals();
+  el.innerHTML = `
+  <div class="noprint bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+    <h2 class="font-headline text-headline-lg">রিপোর্ট ও Export</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+      <div><label class="block font-label text-label-lg mb-1">রিপোর্টের ধরন</label><select id="repType" onchange="repTypeChanged()" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm"><option value="patient">একজন রোগীর রিপোর্ট</option><option value="village">গ্রামভিত্তিক রিপোর্ট</option><option value="all">সব রোগীর রিপোর্ট</option></select></div>
+      <div><label class="block font-label text-label-lg mb-1">শুরুর তারিখ</label><input type="date" id="repFrom" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm"></div>
+      <div><label class="block font-label text-label-lg mb-1">শেষ তারিখ</label><input type="date" id="repTo" value="${today()}" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm"></div>
+    </div>
+    <div id="repPatientBox" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+      <input id="repPatientQ" placeholder="রোগী খুঁজুন…" oninput="repPatientList()" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm">
+      <select id="repPatient" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm"></select>
+    </div>
+    <div id="repVillageBox" style="display:none"><select id="repVillage" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm">${DB.villages.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join("")}</select></div>
+    <div class="flex flex-wrap gap-gutter-xs">
+      <button type="button" class="px-3 py-1.5 rounded-md bg-light-surface-container font-label text-label-sm" onclick="repPreset('today')">আজ</button>
+      <button type="button" class="px-3 py-1.5 rounded-md bg-light-surface-container font-label text-label-sm" onclick="repPreset('month')">এই মাস</button>
+      <button type="button" class="px-3 py-1.5 rounded-md bg-light-surface-container font-label text-label-sm" onclick="repPreset('lastmonth')">গত মাস</button>
+      <button type="button" class="px-3 py-1.5 rounded-md bg-light-surface-container font-label text-label-sm" onclick="repPreset('year')">এই বছর</button>
+      <button type="button" class="px-3 py-1.5 rounded-md bg-light-surface-container font-label text-label-sm" onclick="repPreset('all')">সব সময়</button>
+    </div>
+    <div class="flex flex-wrap gap-gutter-sm">
+      <button type="button" class="px-gutter-lg py-gutter-sm rounded-md bg-success text-on-success font-label text-label-lg" onclick="makeReport()">রিপোর্ট তৈরি করুন</button>
+      <button type="button" class="px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg" onclick="exportReportCSV()">Excel (CSV)</button>
+      <button type="button" class="px-gutter-md py-gutter-sm rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg" onclick="window.print()">প্রিন্ট / PDF</button>
+      <button type="button" class="px-gutter-md py-gutter-sm rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg" onclick="exportAllCSV()">সব রোগীর পুরো হিসাব (CSV)</button>
+    </div>
+  </div>
+  <div id="repOut"></div>
+  <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+    <h3 class="font-headline text-headline-md">গ্রামভিত্তিক বর্তমান বকেয়া</h3>
+    ${[...new Set(DB.patients.map(p => p.village || "—"))].map(v => {
+      const list = DB.patients.filter(p => (p.village || "—") === v).map(p => ({ p, d: patientDue(p) })).filter(x => x.d > 0).sort((a, b) => b.d - a.d);
+      return `<div><h4 class="font-title text-title-md text-light-primary mb-2">${esc(v)} — মোট বকেয়া ${tk(list.reduce((s, x) => s + x.d, 0))} (${bn(list.length)} জন)</h4>${dueTable(list)}</div>`;
+    }).join("") || "<p>রোগী নেই</p>"}
+    <div class="pt-gutter-sm border-t border-light-outline-variant font-title text-title-md">মোট বিল <span class="tabular-nums">${tk(t.charge)}</span> · মোট আদায় <span class="text-success tabular-nums">${tk(t.paid)}</span> · <span class="text-light-error tabular-nums">মোট বকেয়া ${tk(t.due)}</span></div>
+  </div>`;
+  repPatientList();
+}
+function repTypeChanged() {
+  const ty = document.getElementById("repType").value;
+  document.getElementById("repPatientBox").style.display = ty === "patient" ? "grid" : "none";
+  document.getElementById("repVillageBox").style.display = ty === "village" ? "block" : "none";
+}
+function repPatientList() {
+  const q = (document.getElementById("repPatientQ")?.value || "").toLowerCase();
+  const list = DB.patients.filter(p => !q || [p.name, p.father, p.village, p.mobile, p.id].join(" ").toLowerCase().includes(q));
+  document.getElementById("repPatient").innerHTML = list.length ? list.map(p => `<option value="${p.id}">${esc(p.name)} · ${esc(p.village || "")} · বকেয়া ${tk(patientDue(p))}</option>`).join("") : '<option value="">কোনো রোগী পাওয়া যায়নি</option>';
+}
+function repPreset(kind) {
+  const now = new Date(), y = now.getFullYear(), m = now.getMonth();
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  let from = "", to = today();
+  if (kind === "today") from = today();
+  else if (kind === "month") from = iso(new Date(y, m, 1));
+  else if (kind === "lastmonth") { from = iso(new Date(y, m - 1, 1)); to = iso(new Date(y, m, 0)); }
+  else if (kind === "year") from = y + "-01-01";
+  else if (kind === "all") { from = ""; to = ""; }
+  document.getElementById("repFrom").value = from; document.getElementById("repTo").value = to;
+}
+function patientReportData(p, from, to) {
+  const sorted = p.entries.filter(e => !e.voided).map((e, i) => ({ e, i })).sort((a, b) => (a.e.date || "").localeCompare(b.e.date || "") || a.i - b.i).map(x => x.e);
+  let opening = 0, charge = 0, paid = 0; const rows = [];
+  sorted.forEach(e => { const d = e.date || ""; if (from && d && d < from) { opening += (+e.price || 0) - (+e.paid || 0); return; } if (to && d && d > to) return; charge += +e.price || 0; paid += +e.paid || 0; rows.push(e); });
+  let run = opening; const rowsWithRun = rows.map(e => { run += (+e.price || 0) - (+e.paid || 0); return { e, run }; });
+  return { patient: p, opening, charge, paid, closing: opening + charge - paid, rows: rowsWithRun };
+}
+function makeReport() {
+  const ty = document.getElementById("repType").value, from = document.getElementById("repFrom").value, to = document.getElementById("repTo").value;
+  if (from && to && from > to) return toast("শুরুর তারিখ শেষ তারিখের পরে হতে পারে না");
+  let patients = [], title = "";
+  if (ty === "patient") { const p = DB.patients.find(x => x.id === document.getElementById("repPatient").value); if (!p) return toast("আগে রোগী সিলেক্ট করুন"); patients = [p]; title = "রোগীর রিপোর্ট — " + p.name; }
+  else if (ty === "village") { const v = document.getElementById("repVillage").value; if (!v) return toast("আগে গ্রাম সিলেক্ট করুন"); patients = DB.patients.filter(p => p.village === v); title = "গ্রামভিত্তিক রিপোর্ট — " + v; }
+  else { patients = DB.patients; title = "সব রোগীর রিপোর্ট"; }
+  const data = patients.map(p => patientReportData(p, from, to)); lastReport = { title, from, to, data };
+  const T = data.reduce((a, d) => ({ opening: a.opening + d.opening, charge: a.charge + d.charge, paid: a.paid + d.paid, closing: a.closing + d.closing }), { opening: 0, charge: 0, paid: 0, closing: 0 });
+  const period = (from || to) ? `${from ? fmtDate(from) : "শুরু"} থেকে ${to ? fmtDate(to) : "আজ"} পর্যন্ত` : "সব সময়";
+  document.getElementById("repOut").innerHTML = `<div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm mb-gutter-md text-center">
+    <h2 class="font-display text-headline-lg text-light-primary">${esc(DB.clinic.name)}</h2>
+    <p class="text-light-on-surface-variant">${esc(DB.clinic.doctor)} · ${esc(DB.clinic.address)}</p>
+    <h3 class="font-headline text-headline-md mt-2">${esc(title)}</h3>
+    <p class="text-body-md mb-4">সময়কাল: <b>${period}</b> · রোগী: ${bn(data.length)} জন</p>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-md text-left">
+      <div class="p-3 rounded bg-light-surface-container-low"><div class="text-label-sm">শুরুর বকেয়া</div><div class="font-bold text-title-lg tabular-nums">${tk(T.opening)}</div></div>
+      <div class="p-3 rounded bg-light-surface-container-low"><div class="text-label-sm">এই সময়ের বিল</div><div class="font-bold text-title-lg tabular-nums">${tk(T.charge)}</div></div>
+      <div class="p-3 rounded bg-success-container/50"><div class="text-label-sm">এই সময়ের আদায়</div><div class="font-bold text-title-lg text-success tabular-nums">${tk(T.paid)}</div></div>
+      <div class="p-3 rounded bg-light-error-container/50"><div class="text-label-sm">শেষ বকেয়া</div><div class="font-bold text-title-lg text-light-error tabular-nums">${tk(T.closing)}</div></div>
+    </div>
+  </div>`;
+  toast("রিপোর্ট তৈরি হয়েছে");
+}
+function exportReportCSV() {
+  if (!lastReport) { makeReport(); if (!lastReport) return; }
+  let rows = [["রিপোর্ট", lastReport.title], ["সময়কাল", (lastReport.from || "শুরু") + " থেকে " + (lastReport.to || "আজ")], [], ["রোগী ID", "রোগীর নাম", "গ্রাম", "তারিখ", "বিবরণ", "বিল", "জমা", "চলতি বকেয়া"]];
+  lastReport.data.forEach(d => {
+    rows.push([d.patient.id, d.patient.name, d.patient.village, "", "শুরুর বকেয়া", "", "", d.opening]);
+    d.rows.forEach(({ e, run }) => rows.push([d.patient.id, d.patient.name, d.patient.village, e.date, e.desc, e.price, e.paid, run]));
+    rows.push([d.patient.id, d.patient.name, d.patient.village, "", "শেষ বকেয়া", d.charge, d.paid, d.closing]);
+  });
+  download("report-" + today() + ".csv", rows.map(r => r.map(csvCell).join(",")).join("\n")); toast("রিপোর্ট CSV ডাউনলোড হয়েছে");
+}
+
+/* ---------- Backup & Drive ---------- */
+function vBackup(el) {
+  el.innerHTML = `<div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+    <h2 class="font-headline text-headline-lg">Backup ও Restore</h2>
+    <p class="text-body-md">শেষ ব্যাকআপ: <b>${DB.lastBackup ? esc(DB.lastBackup) : "কখনো নেওয়া হয়নি"}</b></p>
+    <div><button type="button" class="px-gutter-lg py-gutter-sm rounded-md bg-success text-on-success font-label text-label-lg" onclick="makeBackup()">Backup ফাইল ডাউনলোড করুন</button></div>
+    <hr class="border-light-outline-variant">
+    <h3 class="font-headline text-headline-md">Google Drive অটো-ব্যাকআপ</h3>
+    <p id="driveStatus" class="text-body-md text-light-on-surface-variant">${DB.driveClientId ? "Client ID সেট করা আছে" : "Client ID সেট করা হয়নি — সেটিংসে বসান"}</p>
+    <label class="inline-flex items-center gap-2 font-label text-label-lg"><input type="checkbox" id="driveAuto" ${DB.driveAutoBackup ? "checked" : ""} onchange="DB.driveAutoBackup=this.checked;save();toast(this.checked?'অটো-ব্যাকআপ চালু':'অটো-ব্যাকআপ বন্ধ')"> অনলাইন হলেই অটোমেটিক Drive-এ ব্যাকআপ করুন</label>
+    <div class="flex flex-wrap gap-gutter-sm">
+      <button type="button" class="px-gutter-md py-gutter-sm rounded-md bg-success text-on-success font-label text-label-lg" onclick="driveConnect()">Google Drive সংযোগ করুন</button>
+      <button type="button" class="px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg" onclick="driveBackup(true)">এখনই Drive-এ ব্যাকআপ করুন</button>
+      <button type="button" class="px-gutter-md py-gutter-sm rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg" onclick="driveRestore()">Drive থেকে Restore করুন</button>
+    </div>
+    <hr class="border-light-outline-variant">
+    <h3 class="font-headline text-headline-md">Restore করুন</h3>
+    <input type="file" id="restoreFile" accept=".json" class="text-body-md">
+    <div><button type="button" class="px-gutter-lg py-gutter-sm rounded-md bg-light-error text-light-on-error font-label text-label-lg" onclick="restoreBackup()">Restore করুন (বর্তমান ডাটা বদলে যাবে)</button></div>
+  </div>`;
+}
+function makeBackup() { DB.lastBackup = new Date().toLocaleString("bn-BD"); audit("Backup তৈরি", ""); save(); download("shastha-niloy-backup-" + today() + ".json", JSON.stringify(DB, null, 1), "application/json"); toast("Backup ডাউনলোড হয়েছে"); render(); }
+async function restoreBackup() {
+  const f = document.getElementById("restoreFile").files[0]; if (!f) return toast("ব্যাকআপ ফাইল সিলেক্ট করুন");
+  if (!confirm("Restore করলে বর্তমান সব ডাটা বদলে যাবে। নিশ্চিত?")) return;
+  try { const data = JSON.parse(await f.text()); if (!data.patients || !data.clinic) throw new Error("ভুল ফাইল"); DB = data; audit("Backup Restore", f.name); save(); unlocked = !DB.pin; toast("Restore সম্পন্ন"); go("dashboard"); } catch (e) { toast("Restore হয়নি: " + e.message); }
+}
+
+let _driveToken = "", _driveTokenExp = 0, _tokenClient = null, _tokenResolve = null;
+function loadGIS() { return new Promise((res, rej) => { if (window.google?.accounts?.oauth2) return res(); const s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.onload = res; s.onerror = () => rej(new Error("Google লগইন লোড হয়নি")); document.head.appendChild(s); }); }
+async function driveToken(interactive) {
+  if (!_driveToken) { try { const c = JSON.parse(sessionStorage.getItem("snDriveToken") || "null"); if (c) { _driveToken = c.t; _driveTokenExp = c.e; } } catch (e) {} }
+  if (_driveToken && Date.now() < _driveTokenExp - 60000) return _driveToken;
+  if (!DB.driveClientId) throw new Error("আগে সেটিংসে Google Client ID বসান");
+  if (location.protocol === "file:") throw new Error("Drive ব্যাকআপের জন্য অ্যাপটি https ঠিকানায় খুলতে হবে");
+  await loadGIS();
+  if (!_tokenClient) { _tokenClient = google.accounts.oauth2.initTokenClient({ client_id: DB.driveClientId, scope: "https://www.googleapis.com/auth/drive.file", callback: r => { if (r.error) { _tokenResolve?.reject(new Error(r.error)); return; } _driveToken = r.access_token; _driveTokenExp = Date.now() + (r.expires_in || 3600) * 1000; DB.driveConnected = true; try{sessionStorage.setItem("snDriveToken",JSON.stringify({t:_driveToken,e:_driveTokenExp}))}catch(e){} _tokenResolve?.resolve(_driveToken); } }); }
+  return new Promise((resolve, reject) => { _tokenResolve = { resolve, reject }; _tokenClient.requestAccessToken({ prompt: interactive && !DB.driveConnected ? "consent" : "" }); });
+}
+async function driveConnect() { try { await driveToken(true); toast("Google Drive সংযোগ হয়েছে"); } catch (e) { toast("সংযোগ হয়নি: " + e.message); } }
+async function driveFindBackup(token) { const q = encodeURIComponent("name='shastha-niloy-backup.json' and trashed=false"); const r = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)`, { headers: { Authorization: "Bearer " + token } }); const data = await r.json(); return data.files?.[0]?.id || ""; }
+async function driveBackup(manual) {
+  if (!navigator.onLine) { if (manual) toast("অফলাইনে আছেন"); return; }
+  const token = await driveToken(!!manual); _savingBackup = true;
+  try {
+    const content = JSON.stringify(DB, null, 1); let fileId = DB.driveFileId || await driveFindBackup(token);
+    if (fileId) { await fetch(`https://www.googleapis.com/upload/drive/v3/files/${fileId}?uploadType=media`, { method: "PATCH", headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" }, body: content }); }
+    else { const boundary = "sn" + Date.now(); const body = `--${boundary}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify({ name: "shastha-niloy-backup.json", mimeType: "application/json" })}\r\n--${boundary}\r\nContent-Type: application/json\r\n\r\n${content}\r\n--${boundary}--`; const r = await fetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart", { method: "POST", headers: { Authorization: "Bearer " + token, "Content-Type": `multipart/related; boundary=${boundary}` }, body }); fileId = (await r.json()).id; }
+    DB.driveFileId = fileId; DB.lastBackup = new Date().toLocaleString("bn-BD") + " (Google Drive)"; audit("Google Drive ব্যাকআপ", ""); save(); toast("Google Drive-এ ব্যাকআপ হয়েছে"); if (currentView === "backup") render();
+  } catch (e) { if (manual) toast("Drive ব্যাকআপ হয়নি: " + e.message); } finally { _savingBackup = false; }
+}
+async function driveRestore() {
+  if (!confirm("Drive-এর ব্যাকআপ দিয়ে বর্তমান ডাটা বদলে যাবে। নিশ্চিত?")) return;
+  try { const token = await driveToken(true); const fileId = DB.driveFileId || await driveFindBackup(token); if (!fileId) return toast("Drive-এ কোনো ব্যাকআপ পাওয়া যায়নি"); const r = await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`, { headers: { Authorization: "Bearer " + token } }); const data = await r.json(); DB = data; DB.driveFileId = fileId; save(); unlocked = !DB.pin; toast("Restore সম্পন্ন"); go("dashboard"); } catch (e) { toast("Restore হয়নি: " + e.message); }
+}
+
+/* ---------- Tutorial & Help ---------- */
+const TUTORIAL = [
+  ["অ্যাপ পরিচিতি", "স্বাস্থ্য নিলয় অ্যাপে রোগীর ওষুধের বিল, জমা ও বকেয়া হিসাব রাখা হয়। সব রোগী এক জায়গায়, বকেয়া নিজে নিজে হিসাব হবে।"],
+  ["ড্যাশবোর্ড", "প্রথম পেজে মোট রোগী, মোট বকেয়া, মোট আদায়, আজকের আদায় ও বকেয়া রোগীদের তালিকা দেখা যায়।"],
+  ["নতুন রোগী যুক্ত করা", "‘নতুন রোগী’ বাটনে চাপ দিন। নাম, পিতার নাম, গ্রাম ও মোবাইল লিখে সংরক্ষণ করুন।"],
+  ["রোগীর হিসাব দেখা", "রোগীর নামে চাপ দিলেই তার আজীবন হিসাব খুলবে — প্রতিটি তারিখের বিল, জমা ও চলতি বকেয়া।"],
+  ["হালখাতা কার্ড তৈরি", "‘হালখাতা কার্ড’ পেজে রোগী সিলেক্ট করে A4 কাগজে প্রিন্ট বা ডাউনলোড করা যায়।"]
+];
+let tutStep = 0;
+function startTutorial() { tutStep = 0; showTut(); }
+function showTut() {
+  const [t, b] = TUTORIAL[tutStep];
+  openModal(`<h2 class="font-headline text-headline-md text-light-primary mb-2">ব্যবহার নির্দেশিকা (${bn(tutStep + 1)} / ${bn(TUTORIAL.length)})</h2>
+  <div class="w-full h-2 bg-light-surface-container rounded-full overflow-hidden mb-4"><div class="h-full bg-light-primary" style="width:${(tutStep + 1) / TUTORIAL.length * 100}%"></div></div>
+  <h3 class="font-title text-title-lg mb-2">${esc(t)}</h3><p class="text-body-lg mb-4">${esc(b)}</p>
+  <div class="flex gap-gutter-sm">
+    ${tutStep > 0 ? `<button type="button" class="px-4 py-2 rounded-md bg-light-secondary-container font-label text-label-lg" onclick="tutStep--;showTut()">← আগের</button>` : ""}
+    ${tutStep < TUTORIAL.length - 1 ? `<button type="button" class="flex-1 py-2 rounded-md bg-success text-on-success font-label text-label-lg" onclick="tutStep++;showTut()">পরের →</button>` : `<button type="button" class="flex-1 py-2 rounded-md bg-success text-on-success font-label text-label-lg" onclick="finishTut()">শেষ করুন</button>`}
+    <button type="button" class="px-4 py-2 rounded-md bg-light-surface-container font-label text-label-lg" onclick="finishTut()">বন্ধ করুন</button>
+  </div>`);
+}
+function finishTut() { DB.onboarded = true; save(); closeModal(); }
+function maybeOnboard() { if (!DB.onboarded) startTutorial(); }
+const FAQ = [
+  ["বকেয়া ভুল দেখালে কী করব?", "রোগীর পেজে প্রতিটি এন্ট্রি যাচাই করুন। ভুল এন্ট্রি ‘বাতিল’ করে সঠিক এন্ট্রি যোগ করুন।"],
+  ["ডাটা কোথায় সেভ হয়?", "ডাটা এই ডিভাইসেই সেভ হয়। অন্য ফোনে নিতে Backup ফাইল ডাউনলোড করে Restore করুন।"],
+  ["কার্ড প্রিন্ট করব কীভাবে?", "কার্ড তৈরি করে ‘প্রিন্ট / PDF’ বাটনে চাপ দিন।"]
+];
+function vHelp(el) {
+  el.innerHTML = `<div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+    <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+      <h2 class="font-headline text-headline-lg">ব্যবহার নির্দেশিকা</h2>
+      <button type="button" class="px-gutter-lg py-gutter-sm rounded-md bg-success text-on-success font-label text-label-lg" onclick="startTutorial()">টিউটোরিয়াল দেখুন</button>
+    </div>
+    <input id="helpQ" placeholder="সাহায্য খুঁজুন…" oninput="helpSearch(this.value)" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm">
+    <div id="helpOut" class="flex flex-col gap-gutter-sm"></div>
+  </div>`;
+  helpSearch("");
+}
+function helpSearch(q) {
+  q = (q || "").trim();
+  const tut = TUTORIAL.filter(([t, b]) => !q || t.includes(q) || b.includes(q));
+  const faq = FAQ.filter(([t, b]) => !q || t.includes(q) || b.includes(q));
+  document.getElementById("helpOut").innerHTML = tut.map(([t, b]) => `<div class="p-3 rounded-md bg-light-surface-container-low"><h4 class="font-title font-bold">${esc(t)}</h4><p class="text-body-md text-light-on-surface-variant">${esc(b)}</p></div>`).join("") +
+    (faq.length ? `<h3 class="font-headline text-headline-md mt-2">সাধারণ প্রশ্ন</h3>` + faq.map(([t, b]) => `<div class="p-3 rounded-md bg-light-surface-container-low"><h4 class="font-title font-bold">${esc(t)}</h4><p class="text-body-md text-light-on-surface-variant">${esc(b)}</p></div>`).join("") : "");
+}
+
+/* ---------- Settings ---------- */
+function vSettings(el) {
+  el.innerHTML = `<div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+    <h2 class="font-headline text-headline-lg">সেটিংস</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+      <div><label class="block font-label text-label-lg mb-1">ক্লিনিকের নাম</label><input id="set_name" value="${esc(DB.clinic.name)}" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm"></div>
+      <div><label class="block font-label text-label-lg mb-1">ডাক্তারের নাম</label><input id="set_doctor" value="${esc(DB.clinic.doctor)}" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm"></div>
+      <div><label class="block font-label text-label-lg mb-1">ঠিকানা</label><input id="set_address" value="${esc(DB.clinic.address)}" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm"></div>
+      <div><label class="block font-label text-label-lg mb-1">ফোন নম্বর</label><input id="set_phone" value="${esc(DB.clinic.phone)}" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm"></div>
+    </div>
+    <div><label class="block font-label text-label-lg mb-1">হালখাতা কার্ডের লেখা</label><textarea id="set_card" rows="2" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm">${esc(DB.clinic.cardText)}</textarea></div>
+    <div><label class="block font-label text-label-lg mb-1">কার্ডে স্বাক্ষরের ছবি</label>
+    ${DB.clinic.signature ? `<img src="${DB.clinic.signature}" alt="স্বাক্ষর" style="max-height:56px;max-width:200px;border:1px dashed #94A3B8;border-radius:8px;padding:4px;background:#fff">` : `<p class="text-body-md text-light-on-surface-variant">এখনো স্বাক্ষর যোগ করা হয়নি।</p>`}
+    <input type="file" id="sigFile" accept="image/png,image/jpeg,image/webp" onchange="uploadSignature(this)" class="w-full mt-2 rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm">
+    <p class="text-body-md text-light-on-surface-variant mt-1">স্বাক্ষরের ছবির সাইজ: <b>৬০০ × ২০০ পিক্সেল</b> (চওড়া × উচ্চতা) হলে সবচেয়ে ভালো দেখাবে। সাদা বা স্বচ্ছ (transparent) ব্যাকগ্রাউন্ডের PNG ছবি ব্যবহার করুন। বড় ছবি দিলে অ্যাপ নিজে ছোট করে নেবে।</p>
+    ${DB.clinic.signature ? `<button type="button" class="mt-2 px-3 py-1 rounded-md bg-light-error-container text-on-error-container font-label text-label-sm" onclick="removeSignature()">স্বাক্ষর সরিয়ে ফেলুন</button>` : ""}</div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+      <div><label class="block font-label text-label-lg mb-1">Google Drive Client ID</label><input id="set_driveClientId" value="${esc(DB.driveClientId)}" placeholder="xxxx.apps.googleusercontent.com" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm"></div>
+      <div><label class="block font-label text-label-lg mb-1">PIN লক (খালি রাখলে বন্ধ)</label><input id="set_pin" inputmode="numeric" value="${esc(DB.pin)}" placeholder="যেমন: 1234" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm"></div>
+    </div>
+    <div class="flex flex-wrap gap-gutter-sm">
+      <button type="button" class="px-gutter-lg py-gutter-sm rounded-md bg-success text-on-success font-label text-label-lg" onclick="saveSettings()">সংরক্ষণ করুন</button>
+      <button type="button" class="px-gutter-md py-gutter-sm rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg" onclick="startTutorial()">টিউটোরিয়াল চালু করুন</button>
+    </div>
+  </div>
+  <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+    <h3 class="font-headline text-headline-md">গ্রাম / এলাকা</h3>
+    <div class="flex flex-col gap-2">${DB.villages.map((v, i) => `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant"><span class="font-label text-label-lg">${esc(v)} <span class="text-light-on-surface-variant text-label-sm">(${bn(DB.patients.filter(p => p.village === v).length)} জন রোগী)</span></span><span class="flex gap-2 shrink-0"><button type="button" class="px-3 py-1 rounded-md bg-info-container text-on-info-container font-label text-label-sm" onclick="editVillage(${i})">✏️ এডিট</button><button type="button" class="px-3 py-1 rounded-md bg-light-error-container text-on-error-container font-label text-label-sm" onclick="deleteVillage(${i})">🗑️ ডিলিট</button></span></div>`).join("") || '<p class="text-body-md text-light-on-surface-variant">এখনো কোনো গ্রাম যোগ করা হয়নি।</p>'}</div>
+    <div class="flex gap-gutter-sm mt-2"><input id="newVillage" placeholder="নতুন গ্রামের নাম" class="flex-1 rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm"><button type="button" class="px-gutter-lg py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg" onclick="addVillage()">যোগ করুন</button></div>
+  </div>
+  <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm">
+    <h3 class="font-headline text-headline-md mb-2">কার্যকলাপের রেকর্ড (Audit Log)</h3>
+    <div class="divide-y divide-light-outline-variant">${DB.audit.slice(0, 20).map(a => `<p class="py-2 text-body-md"><span class="text-light-on-surface-variant text-label-sm">${esc(a.at)}</span> — <b>${esc(a.action)}</b> ${esc(a.detail)}</p>`).join("") || "<p>—</p>"}</div>
+  </div>
+  <div class="bg-light-error-container/40 border-2 border-light-error rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+    <h3 class="font-headline text-headline-md text-light-error">⚠️ বিপদ এলাকা (Danger Zone)</h3>
+    <p class="text-body-md">অ্যাপ রিসেট করলে সব রোগী, হিসাব, গ্রাম, হালখাতা সেশন, কার্ড, সেটিংস ও স্বাক্ষর <b>স্থায়ীভাবে মুছে যাবে</b> এবং অ্যাপ একদম নতুনের মতো ফ্রেশ হয়ে যাবে। রিসেটের আগে অবশ্যই Backup নিয়ে রাখুন।</p>
+    <div class="flex flex-wrap gap-gutter-sm">
+      <button type="button" class="px-gutter-md py-gutter-sm rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg" onclick="makeBackup()">⬇️ আগে Backup ডাউনলোড করুন</button>
+      <button type="button" class="px-gutter-lg py-gutter-sm rounded-md bg-light-error text-light-on-error font-label text-label-lg" onclick="resetApp()">🗑️ অ্যাপ রিসেট করুন</button>
+    </div>
+  </div>`;
+}
+function saveSettings() {
+  DB.clinic = { name: document.getElementById("set_name").value, doctor: document.getElementById("set_doctor").value, address: document.getElementById("set_address").value, phone: document.getElementById("set_phone").value, cardText: document.getElementById("set_card").value, signature: DB.clinic.signature || "" };
+  DB.pin = document.getElementById("set_pin").value.trim(); DB.driveClientId = document.getElementById("set_driveClientId").value.trim();
+  audit("সেটিংস পরিবর্তন", ""); save(); toast("সেটিংস সংরক্ষিত হয়েছে"); render();
+}
+function cardTplChanged(v) { lastCardTpl = v; if (lastMadeCards.length) renderCardsOut(); toast("কার্ডের ডিজাইন বদলে হয়েছে"); }
+function uploadSignature(inp) {
+  const f = inp.files && inp.files[0]; if (!f) return;
+  const img = new Image();
+  img.onload = () => {
+    const scale = Math.min(1, 600 / img.width, 200 / img.height);
+    const cv = document.createElement("canvas");
+    cv.width = Math.round(img.width * scale); cv.height = Math.round(img.height * scale);
+    cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+    DB.clinic.signature = cv.toDataURL("image/png");
+    audit("স্বাক্ষর যোগ", f.name); save(); toast("স্বাক্ষর যোগ হয়েছে — এখন কার্ডে দেখাবে"); render();
+  };
+  img.onerror = () => toast("ছবিটা পড়া যায়নি, অন্য ছবি দিন");
+  const r = new FileReader(); r.onload = () => { img.src = r.result; }; r.readAsDataURL(f);
+}
+function removeSignature() { DB.clinic.signature = ""; audit("স্বাক্ষর সরানো", ""); save(); toast("স্বাক্ষর সরিয়ে ফেলা হয়েছে"); render(); }
+function resetApp() {
+  const t = totals();
+  openModal(`<h2 class="font-headline text-headline-md mb-3 text-light-error">⚠️ অ্যাপ রিসেট — নিশ্চিত তো?</h2>
+  <p class="text-body-md mb-2">নিচের সবকিছু <b>স্থায়ীভাবে মুছে যাবে</b>, ফিরিয়ে আনা যাবে না:</p>
+  <ul class="text-body-md mb-3" style="list-style:disc;padding-left:22px">
+    <li>রোগী: <b>${bn(DB.patients.length)} জন</b> (মোট বকেয়া ${tk(t.due)})</li>
+    <li>গ্রাম / এলাকা: <b>${bn(DB.villages.length)}টি</b></li>
+    <li>হালখাতা সেশন: <b>${bn(DB.sessions.length)}টি</b> · তৈরি কার্ড: <b>${bn(DB.cards.length)}টি</b></li>
+    <li>ক্লিনিকের সেটিংস, PIN ও স্বাক্ষরের ছবি</li>
+  </ul>
+  <p class="text-body-md mb-2">Backup নেওয়া না থাকলে আগে Backup ডাউনলোড করে নিন।</p>
+  <label class="block font-label text-label-lg mb-1">নিশ্চিত করতে নিচে <b>RESET</b> লিখুন</label>
+  <input id="reset_confirm" placeholder="RESET" class="w-full rounded-md border-2 border-light-error px-gutter-md py-gutter-sm" autocomplete="off">
+  <div class="flex flex-wrap gap-gutter-sm mt-4">
+    <button type="button" class="px-gutter-md py-gutter-sm rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg" onclick="makeBackup()">⬇️ Backup ডাউনলোড</button>
+    <button type="button" class="px-gutter-lg py-gutter-sm rounded-md bg-light-error text-light-on-error font-label text-label-lg" onclick="confirmResetApp()">হ্যাঁ, সব মুছে রিসেট করুন</button>
+    <button type="button" class="px-gutter-md py-gutter-sm rounded-md bg-light-surface-container text-light-on-surface font-label text-label-lg" onclick="closeModal()">বাতিল</button>
+  </div>`);
+}
+function confirmResetApp() {
+  const v = document.getElementById("reset_confirm").value.trim();
+  if (v !== "RESET") return toast("নিশ্চিত করতে RESET লিখুন");
+  _resetting = true; clearTimeout(_autoBackupTimer);
+  try { localStorage.removeItem(LS_KEY); } catch (e) {}
+  DB = JSON.parse(JSON.stringify(SEED));
+  DB.driveClientId = ""; DB.driveAutoBackup = false; DB.driveFileId = "";
+  unlocked = true; currentPatient = null; lastMadeCards = [];
+  save(); closeModal(); go("dashboard"); maybeOnboard();
+  toast("অ্যাপ রিসেট হয়েছে — একদম ফ্রেশ অবস্থা");
+}
+function addVillage() { const v = document.getElementById("newVillage").value.trim(); if (!v) return toast("গ্রামের নাম লিখুন"); if (DB.villages.includes(v)) return toast("এই গ্রাম আগেই আছে"); DB.villages.push(v); audit("গ্রাম যোগ", v); save(); toast("গ্রাম যোগ হয়েছে: " + v); render(); }
+let _vilIdx = -1;
+function editVillage(i) {
+  _vilIdx = i; const v = DB.villages[i]; if (v == null) return;
+  const n = DB.patients.filter(p => p.village === v).length;
+  openModal(`<h2 class="font-headline text-headline-md mb-3">গ্রাম / এলাকা এডিট</h2>
+  <label class="block font-label text-label-lg mb-1">গ্রামের নাম</label>
+  <input id="vil_edit_name" value="${esc(v)}" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm">
+  <p class="text-body-md text-light-on-surface-variant mt-2">নাম বদলালে এই গ্রামের ${bn(n)} জন রোগীর গ্রামও নিজে থেকে নতুন নামে বদলে যাবে। আগের তৈরি হালখাতা কার্ড বদলাবে না।</p>
+  <div class="flex gap-gutter-sm mt-4"><button type="button" class="px-gutter-lg py-gutter-sm rounded-md bg-success text-on-success font-label text-label-lg" onclick="saveVillageEdit()">সংরক্ষণ করুন</button>
+  <button type="button" class="px-gutter-md py-gutter-sm rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg" onclick="closeModal()">বাতিল</button></div>`);
+}
+function saveVillageEdit() {
+  const old = DB.villages[_vilIdx]; if (old == null) return closeModal();
+  const nv = document.getElementById("vil_edit_name").value.trim();
+  if (!nv) return toast("গ্রামের নাম খালি রাখা যাবে না");
+  if (nv !== old && DB.villages.includes(nv)) return toast("এই নামের গ্রাম আগেই আছে");
+  DB.villages[_vilIdx] = nv;
+  let n = 0; DB.patients.forEach(p => { if (p.village === old) { p.village = nv; n++; } });
+  audit("গ্রাম এডিট", old + " → " + nv + " (" + n + " জন রোগী)"); save(); closeModal(); toast("গ্রামের নাম বদলে হয়েছে: " + nv); render();
+}
+function deleteVillage(i) {
+  _vilIdx = i; const v = DB.villages[i]; if (v == null) return;
+  const n = DB.patients.filter(p => p.village === v).length;
+  const others = DB.villages.filter((x, j) => j !== i);
+  openModal(`<h2 class="font-headline text-headline-md mb-3 text-light-error">গ্রাম ডিলিট করবেন?</h2>
+  <p class="text-body-md mb-2">গ্রাম: <b>${esc(v)}</b> · এই গ্রামে রোগী: <b>${bn(n)} জন</b></p>
+  ${n ? `<label class="block font-label text-label-lg mb-1">এই ${bn(n)} জন রোগীকে কোথায় রাখবেন?</label>
+  <select id="vil_del_target" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm">
+    <option value="__keep__">রোগীদের গ্রাম খালি রাখুন (পরে আবার সেট করা যাবে)</option>
+    ${others.map(o => `<option value="${esc(o)}">সবাইকে ‘${esc(o)}’ গ্রামে সরান</option>`).join("")}
+  </select>
+  <p class="text-body-md text-light-on-surface-variant mt-2">রোগী বা তাদের হিসাব ডিলিট হবে না, শুধু গ্রামের নামটা তালিকা থেকে যাবে।</p>` : `<p class="text-body-md text-light-on-surface-variant">এই গ্রামে কোনো রোগী নেই, নিরাপদে ডিলিট করা যাবে।</p>`}
+  <div class="flex gap-gutter-sm mt-4"><button type="button" class="px-gutter-lg py-gutter-sm rounded-md bg-light-error text-light-on-error font-label text-label-lg" onclick="confirmDeleteVillage()">হ্যাঁ, ডিলিট করুন</button>
+  <button type="button" class="px-gutter-md py-gutter-sm rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg" onclick="closeModal()">বাতিল</button></div>`);
+}
+function confirmDeleteVillage() {
+  const v = DB.villages[_vilIdx]; if (v == null) return closeModal();
+  const sel = document.getElementById("vil_del_target");
+  const target = sel ? sel.value : "__keep__";
+  let n = 0; DB.patients.forEach(p => { if (p.village === v) { p.village = target === "__keep__" ? "" : target; n++; } });
+  DB.villages.splice(_vilIdx, 1);
+  audit("গ্রাম ডিলিট", v + (n ? " (" + n + " জন রোগী " + (target === "__keep__" ? "গ্রাম খালি" : "→ " + target) + ")" : ""));
+  save(); closeModal(); toast("গ্রাম ডিলিট হয়েছে: " + v); render();
+}
+
+window.today = today; window.totals = totals; window.patientDue = patientDue; window.searchPatients = searchPatients;
+save(); render(); if (unlocked) maybeOnboard();
+</script>
+
+
+<script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body>
+</html>
