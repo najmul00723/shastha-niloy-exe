@@ -175,10 +175,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     /* Halkhata Card — user design sample */
     .halkhataCard,.halkhataCard *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    .halkhataCard{--hk-p:#00374E;--hk-g:#B8860B;--hk-t:#0F766E;position:relative;background:linear-gradient(180deg,#FFFDF7,#fff 55%,#F8FAFC);border:3px solid var(--hk-p);border-radius:18px;padding:10px;box-shadow:0 12px 32px rgba(0,55,78,.12);overflow:hidden;page-break-inside:avoid;color:#0F172A;font-family:"Noto Sans Bengali","Tiro Bangla",sans-serif;text-align:center}
+    .halkhataCard{box-sizing:border-box;--hk-p:#00374E;--hk-g:#B8860B;--hk-t:#0F766E;position:relative;background:linear-gradient(180deg,#FFFDF7,#fff 55%,#F8FAFC);border:3px solid var(--hk-p);border-radius:18px;padding:10px;box-shadow:0 12px 32px rgba(0,55,78,.12);overflow:hidden;page-break-inside:avoid;color:#0F172A;font-family:"Noto Sans Bengali","Tiro Bangla",sans-serif;text-align:center}
     .halkhataCard.blue{--hk-p:#0B4F6C;--hk-g:#1D4ED8;--hk-t:#0369A1}
     .halkhataCard.green{--hk-p:#14532D;--hk-g:#15803D;--hk-t:#0F766E}
-    .halkhataCard.bw{--hk-p:#111;--hk-g:#333;--hk-t:#444;background:#fff}.halkhataCard.bw .hk-inner{background:#fff}.halkhataCard.bw .hk-bismillah{color:#111}.halkhataCard.bw .hk-badge{background:#fff;color:#111;border-color:#111}.halkhataCard.bw .hk-due{background:#fff;border-color:#111}.halkhataCard.bw .hk-due-label,.halkhataCard.bw .hk-due-amount{color:#111}.halkhataCard.bw .hk-meta{background:#fff;border-color:#999}.halkhataCard.bw .hk-sub{color:#eee}.hk-sign img{max-height:44px;max-width:150px;display:block;margin:0 auto 2px;object-fit:contain}.layout3 .hk-sign img,.layout6 .hk-sign img{max-height:26px}
+    .halkhataCard.bw{--hk-p:#111;--hk-g:#333;--hk-t:#444;background:#fff}.halkhataCard.bw .hk-inner{background:#fff}.halkhataCard.bw .hk-bismillah{color:#111}.halkhataCard.bw .hk-badge{background:#fff;color:#111;border-color:#111}.halkhataCard.bw .hk-due{background:#fff;border-color:#111}.halkhataCard.bw .hk-due-label,.halkhataCard.bw .hk-due-amount{color:#111}.halkhataCard.bw .hk-meta{background:#fff;border-color:#999}.halkhataCard.bw .hk-banner{background:#fff;color:#111;border:2px solid #111;border-radius:14px;box-shadow:inset 0 0 0 3px #fff}.halkhataCard.bw .hk-emblem{background:#fff;border-color:#111}.halkhataCard.bw .hk-emblem svg rect{stroke:#111}.halkhataCard.bw .hk-emblem svg path{stroke:#111}.halkhataCard.bw .hk-sub{color:#333}.hk-sign img{max-height:44px;max-width:150px;display:block;margin:0 auto 2px;object-fit:contain}.layout3 .hk-sign img,.layout6 .hk-sign img{max-height:26px}
     .hk-inner{box-sizing:border-box;position:relative;border:2px solid var(--hk-g);border-radius:12px;padding:16px 20px 14px;height:100%;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(circle at top right,rgba(254,243,199,.42),transparent 45%),radial-gradient(circle at bottom left,rgba(209,250,229,.38),transparent 45%),#fff}
     .hk-corner{position:absolute;width:24px;height:24px;color:var(--hk-g);pointer-events:none}
     .hk-tl{top:5px;left:5px}.hk-tr{top:5px;right:5px;transform:scaleX(-1)}.hk-bl{bottom:5px;left:5px;transform:scaleY(-1)}.hk-br{bottom:5px;right:5px;transform:scale(-1,-1)}
@@ -201,20 +201,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .hk-footer{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding-top:8px;border-top:1.5px dashed #CBD5E1;text-align:left}
     .hk-closing{font-size:14px;color:#334155;line-height:1.4}
     .hk-brand{font-family:"Tiro Bangla",serif;font-size:17px;font-weight:700;color:var(--hk-p)}
-    .hk-sign{text-align:center;min-width:140px;border-top:1.5px solid #475569;padding-top:4px;font-size:12px;font-weight:600;color:#475569}
+    .hk-sign{text-align:center;min-width:140px;padding-top:4px;font-size:12px;font-weight:600;color:#475569}.hk-sign-label{display:block;border-top:1.5px solid #475569;padding-top:3px}
     .cardsGrid{display:grid;gap:16px}
     .cardsGrid.layout1,.cardsGrid.layout2,.cardsGrid.layout3{grid-template-columns:1fr}
     .cardsGrid.layout4,.cardsGrid.layout6{grid-template-columns:repeat(2,minmax(0,1fr))}
     @media print{
       header,nav,.noprint{display:none!important}
-      @page{size:A4;margin:8mm}
+      @page{size:A4;margin:5mm}
       body{background:#fff!important}
       main{padding:0!important;max-width:100%!important}
-      .cardsGrid{gap:4mm}
+      .cardsGrid{gap:3mm}
       .halkhataCard{box-shadow:none;margin:0}
-      .cardsGrid.layout1 .halkhataCard{height:281mm}
-      .cardsGrid.layout2 .halkhataCard,.cardsGrid.layout4 .halkhataCard{height:138.5mm}
-      .cardsGrid.layout3 .halkhataCard,.cardsGrid.layout6 .halkhataCard{height:91mm;padding:6px}
+      .cardsGrid.layout1 .halkhataCard{height:285mm}
+      .cardsGrid.layout2 .halkhataCard,.cardsGrid.layout4 .halkhataCard{height:141mm}
+      .cardsGrid.layout3 .halkhataCard,.cardsGrid.layout6 .halkhataCard{height:92mm;padding:6px}
       .layout3 .hk-inner,.layout6 .hk-inner{padding:8px 14px 14px;justify-content:flex-start}
       .layout3 .hk-bismillah,.layout6 .hk-bismillah{font-size:12px;margin-bottom:4px}
       .layout3 .hk-banner,.layout6 .hk-banner{padding:5px 10px;gap:8px}
@@ -234,8 +234,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       .layout3 .hk-footer,.layout6 .hk-footer{padding-top:3px;margin-top:auto}
       .layout3 .hk-closing{font-size:12px;line-height:1.4}.layout6 .hk-closing{font-size:10px;line-height:1.3}
       .layout3 .hk-brand{font-size:14px}.layout6 .hk-brand{font-size:11px}
-      .layout3 .hk-sign,.layout6 .hk-sign{min-width:100px;font-size:10px}
-      .layout4 .hk-title{font-size:20px}.layout4 .hk-due-amount{font-size:26px}.layout4 .hk-invite{font-size:13px}
+      .layout3 .hk-sign{min-width:130px;font-size:11px;padding-top:8px}.layout6 .hk-sign{min-width:100px;font-size:10px}.layout3 .hk-inner{padding:8px 16px 12px;min-height:0}.layout3 .hk-bismillah{font-size:14px;margin-bottom:6px}.layout3 .hk-banner{padding:6px 12px}.layout3 .hk-title{font-size:19px}.layout3 .hk-sub{font-size:12px}.layout3 .hk-badge{font-size:15px;padding:2px 16px}.layout3 .hk-name{font-size:17px}.layout3 .hk-guardian{font-size:12px}.layout3 .hk-invite{font-size:12px;line-height:1.4}.layout3 .hk-due{margin:5px auto 6px;padding:4px 12px}.layout3 .hk-due-amount{font-size:24px}.layout3 .hk-meta{padding:4px 10px;margin-bottom:5px}.layout3 .hk-footer{padding-top:6px}
+      .hk-footer{flex-shrink:0;min-height:14mm;margin-top:auto;padding-top:2mm;padding-bottom:1mm;gap:8mm;width:100%;box-sizing:border-box;position:relative;z-index:2}.hk-closing{flex:1;min-width:0;white-space:normal}.hk-sign{flex:0 0 42%;min-width:0;min-height:12mm;box-sizing:border-box;white-space:nowrap}.hk-inner{min-height:0}.layout3 .hk-inner{padding:6px 14px 10px}.layout3 .hk-bismillah{font-size:11px;margin-bottom:3px}.layout3 .hk-banner{padding:4px 10px}.layout3 .hk-title{font-size:17px}.layout3 .hk-sub{font-size:10px}.layout3 .hk-occasion{margin:4px 0 3px}.layout3 .hk-badge{font-size:12px;padding:1px 12px}.layout3 .hk-name{font-size:14px}.layout3 .hk-guardian{font-size:10px}.layout3 .hk-invite{font-size:11px;line-height:1.35;margin-top:3px}.layout3 .hk-due{margin:4px auto 4px;padding:3px 10px}.layout3 .hk-due-amount{font-size:21px}.layout3 .hk-due-label{font-size:10px}.layout3 .hk-meta{padding:3px 8px;margin-bottom:4px}.layout3 .hk-meta-value{font-size:11px}.layout3 .hk-meta-label{font-size:10px}.layout3 .hk-footer{min-height:11mm;padding-top:1.5mm}.layout3 .hk-sign{min-height:9mm;padding-top:5px;font-size:10px}.layout3 .hk-closing{font-size:11px;line-height:1.35}.layout3 .hk-brand{font-size:13px}.layout3 .hk-footer{align-items:flex-end}.layout3 .hk-sign{padding-top:16px}.layout3 .hk-sign{flex:0 0 34%;align-self:flex-end;padding-top:3px;margin-top:10px}.hk-sign{border-top:none!important}.hk-sign-label{display:block;border-top:1.5px solid #475569;padding-top:3px}.layout4 .hk-title{font-size:20px}.layout4 .hk-due-amount{font-size:26px}.layout4 .hk-invite{font-size:13px}
     }
   </style>
 </head>
@@ -328,6 +328,7 @@ function save() {
   try {
     localStorage.setItem(LS_KEY, JSON.stringify(DB));
   } catch (e) {}
+  if (!_resetting && DB.driveAutoBackup && DB.driveClientId && !_savingBackup) { _backupPending = true; net(); }
   if (!_resetting && DB.driveAutoBackup && DB.driveClientId && navigator.onLine && !_savingBackup) {
     clearTimeout(_autoBackupTimer);
     _autoBackupTimer = setTimeout(() => driveBackup(false).catch(() => {}), 8000);
@@ -364,21 +365,24 @@ function toast(m) {
   clearTimeout(window._toastTimer);
   window._toastTimer = setTimeout(() => t.classList.add("hidden"), 3400);
 }
+let _backupPending = false, _backupBusy = false;
 function net() {
   const el = document.getElementById("netStatus");
   if (!el) return;
-  if (navigator.onLine) {
-    el.innerHTML = `<span class="w-2 h-2 rounded-full bg-success-container"></span><span>অনলাইন</span>`;
-  } else {
-    el.innerHTML = `<span class="w-2 h-2 rounded-full bg-light-error-container"></span><span>অফলাইন — ডিভাইসে সেভ হচ্ছে</span>`;
-  }
+  el.classList.remove("hidden"); el.classList.add("inline-flex");
+  let dot = "bg-success-container", txt = "অনলাইন";
+  if (_backupBusy) { dot = "bg-warning"; txt = "ব্যাকআপ হচ্ছে..."; }
+  else if (!navigator.onLine) { dot = "bg-light-error-container"; txt = _backupPending ? "অফলাইন — অনলাইন হলেই ব্যাকআপ হবে" : "অফলাইন — ডিভাইসে সেভ হচ্ছে"; }
+  else if (_backupPending) { dot = "bg-warning"; txt = "ব্যাকআপ বাকি আছে..."; }
+  else if (DB.lastBackup) { txt = "ব্যাকআপ হয়েছে · " + DB.lastBackup.replace(" (Google Drive)", ""); }
+  el.innerHTML = `<span class="w-2 h-2 rounded-full ${dot}"></span><span>${esc(txt)}</span>`;
 }
 addEventListener("online", () => {
   net();
   toast("ইন্টারনেট সংযোগ পাওয়া গেছে");
   if (DB.driveAutoBackup && DB.driveClientId) setTimeout(() => driveBackup(false).catch(() => {}), 1500);
 });
-addEventListener("offline", net);
+addEventListener("offline", () => { net(); });
 
 const NAV = [
   ["dashboard", "dashboard", "ড্যাশবোর্ড", "text-info"],
@@ -796,12 +800,42 @@ function savePatient(id) {
   go("patient", currentPatient);
 }
 
+let showArchived = false, archFrom = '', archTo = '';
+function archiveEntries(pid) {
+  const p = DB.patients.find(x => x.id === pid); if (!p) return;
+  if (patientDue(p) !== 0) return toast("বকেয়া থাকা অবস্থায় আর্কাইভ করা যাবে না");
+  if (!confirm(p.name + "-এর পুরোনো পরিশোধিত হিসাব আর্কাইভ করবেন? ডাটা মুছবে না, প্রয়োজনে ফেরত আনা যাবে।")) return;
+  p.entries.forEach(e => { if (!e.archived) e.archived = true; });
+  audit("হিসাব আর্কাইভ", p.name); save(); toast("আর্কাইভ সম্পন্ন"); go("patient");
+}
+function deleteArchived(pid) {
+  const p = DB.patients.find(x => x.id === pid); if (!p) return;
+  const inRange = e => (!archFrom || (e.date || "") >= archFrom + "-01-01") && (!archTo || (e.date || "") <= archTo + "-12-31");
+  const target = p.entries.filter(e => e.archived && inRange(e));
+  if (!target.length) return toast("এই সময়ে আর্কাইভ করা হিসাব নেই");
+  const bill = target.filter(e => !e.voided).reduce((s, e) => s + (+e.price || 0), 0);
+  const word = prompt(p.name + "-এর আর্কাইভ করা " + bn(target.length) + "টি এন্ট্রি (মোট বিল " + tk(bill) + ", সম্পূর্ণ পরিশোধিত) চিরতরে মুছে যাবে। ফেরত আনা যাবে না।\nনিশ্চিত করতে DELETE লিখুন:");
+  if (word !== "DELETE") return toast("মোছা বাতিল হয়েছে");
+  p.entries = p.entries.filter(e => !(e.archived && inRange(e)));
+  audit("আর্কাইভ মোছা", p.name + ": " + target.length + "টি এন্ট্রি"); save(); toast("আর্কাইভ মোছা সম্পন্ন"); go("patient");
+}
+function unarchiveEntries(pid) {
+  const p = DB.patients.find(x => x.id === pid); if (!p) return;
+  p.entries.forEach(e => { e.archived = false; });
+  audit("আর্কাইভ ফেরত", p.name); save(); toast("আর্কাইভ ফেরত আনা হয়েছে"); go("patient");
+}
 /* ---------- Patient ledger ---------- */
 function vPatient(el) {
   const p = DB.patients.find(x => x.id === currentPatient);
   if (!p) return vPatients(el);
   let run = 0;
-  const rows = p.entries.map(e => { if (!e.voided) run += (+e.price || 0) - (+e.paid || 0); return { e, run }; });
+  const archCount = p.entries.filter(e => e.archived).length;
+  const archBill = p.entries.filter(e => e.archived && !e.voided).reduce((s, e) => s + (+e.price || 0), 0);
+  const archYears = [...new Set(p.entries.filter(e => e.archived && e.date).map(e => e.date.slice(0, 4)))].sort();
+  const inRange = e => (!archFrom || (e.date || "") >= archFrom + "-01-01") && (!archTo || (e.date || "") <= archTo + "-12-31");
+  const visible = showArchived ? p.entries.filter(e => !e.archived || inRange(e)) : p.entries.filter(e => !e.archived);
+  const rowsAsc = visible.map(e => { if (!e.voided) run += (+e.price || 0) - (+e.paid || 0); return { e, run }; });
+  const rows = DB.ledgerNewestFirst ? [...rowsAsc].reverse() : rowsAsc;
   const due = patientDue(p);
   const totalBill = p.entries.filter(e => !e.voided).reduce((s, e) => s + (+e.price || 0), 0);
   const totalPaid = p.entries.filter(e => !e.voided).reduce((s, e) => s + (+e.paid || 0), 0);
@@ -852,7 +886,23 @@ function vPatient(el) {
   </div>
 
   <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
-    <h3 class="font-headline text-headline-md text-light-on-surface">আজীবন হিসাব (Lifetime Ledger)</h3>
+    <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+      <h3 class="font-headline text-headline-md text-light-on-surface">আজীবন হিসাব (Lifetime Ledger)</h3>
+      <button type="button" class="noprint inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg" onclick="DB.ledgerNewestFirst=!DB.ledgerNewestFirst;save();go('patient')"><span class="material-symbols-outlined text-title-md">swap_vert</span> ${DB.ledgerNewestFirst ? "সর্বশেষ তারিখ উপরে" : "সর্বশেষ তারিখ নিচে"}</button>
+      <div class="noprint flex flex-wrap gap-gutter-xs">
+        ${due === 0 && p.entries.some(e => !e.archived) ? `<button type="button" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg" onclick="archiveEntries('${p.id}')"><span class="material-symbols-outlined text-title-md">archive</span> পুরোনো হিসাব আর্কাইভ করুন</button>` : ""}
+        ${archCount ? `<button type="button" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container text-light-on-surface font-label text-label-lg" onclick="showArchived=!showArchived;go('patient')">${showArchived ? "আর্কাইভ লুকান" : "আর্কাইভ দেখুন (" + bn(archCount) + "টি)"}</button>
+        <button type="button" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container text-light-on-surface font-label text-label-lg" onclick="unarchiveEntries('${p.id}')">আর্কাইভ ফেরত আনুন</button>` : ""}
+      </div>
+    </div>
+    ${archCount && showArchived ? `<div class="noprint flex flex-wrap items-center gap-gutter-sm">
+      <span class="font-label text-label-lg">আর্কাইভের বছর:</span>
+      <select onchange="archFrom=this.value;go('patient')" class="rounded-md border border-light-outline-variant px-gutter-sm py-gutter-xs"><option value="">সব বছর থেকে</option>${archYears.map(y => `<option value="${y}" ${archFrom === y ? "selected" : ""}>${bn(y)}</option>`).join("")}</select>
+      <span>—</span>
+      <select onchange="archTo=this.value;go('patient')" class="rounded-md border border-light-outline-variant px-gutter-sm py-gutter-xs"><option value="">সব বছর পর্যন্ত</option>${archYears.map(y => `<option value="${y}" ${archTo === y ? "selected" : ""}>${bn(y)}</option>`).join("")}</select>
+      <button type="button" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-md bg-light-error text-light-on-error font-label text-label-lg" onclick="deleteArchived('${p.id}')">এই সময়ের আর্কাইভ মুছুন</button>
+    </div>` : ""}
+    ${archCount && !showArchived ? `<p class="font-body text-body-md text-light-on-surface-variant">আর্কাইভ করা পুরোনো হিসাব: ${bn(archCount)}টি এন্ট্রি · মোট বিল ছিল ${tk(archBill)} · সম্পূর্ণ পরিশোধিত। প্রয়োজনে "আর্কাইভ দেখুন" চাপুন।</p>` : ""}
     <div class="w-full overflow-x-auto rounded-md border border-light-outline-variant">
       <table class="w-full border-collapse text-left">
         <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
@@ -1099,7 +1149,7 @@ function cardHTML(c, tpl) {
     <div class="hk-meta"><div><span class="hk-meta-label">হালখাতার তারিখ</span><span class="hk-meta-value">${fmtDate(c.date)}${c.session ? " · " + esc(c.session) : ""}</span></div>
     <div><span class="hk-meta-label">এলাকা / ঠিকানা</span><span class="hk-meta-value">${esc(c.address || c.village || "—")}</span></div></div>
     <div class="hk-footer"><div class="hk-closing">বিনীত শুভেচ্ছান্তে,<br><span class="hk-brand">${esc(DB.clinic.name)}</span></div>
-    <div class="hk-sign">${DB.clinic.signature ? `<img src="${DB.clinic.signature}" alt="স্বাক্ষর">` : ""}স্বাক্ষর / সীলমোহর</div></div>
+    <div class="hk-sign">${DB.clinic.signature ? `<img src="${DB.clinic.signature}" alt="স্বাক্ষর">` : ""}<span class="hk-sign-label">স্বাক্ষর / সীলমোহর</span></div></div>
   </div></div>`;
 }
 function standaloneCardsHTML(cards, tpl, layout, title) {
@@ -1108,10 +1158,10 @@ function standaloneCardsHTML(cards, tpl, layout, title) {
 <style>*{box-sizing:border-box}body{font-family:"Noto Sans Bengali","Tiro Bangla",sans-serif;margin:0}
     /* Halkhata Card — user design sample */
 .halkhataCard,.halkhataCard *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.halkhataCard{--hk-p:#00374E;--hk-g:#B8860B;--hk-t:#0F766E;position:relative;background:linear-gradient(180deg,#FFFDF7,#fff 55%,#F8FAFC);border:3px solid var(--hk-p);border-radius:18px;padding:10px;box-shadow:0 12px 32px rgba(0,55,78,.12);overflow:hidden;page-break-inside:avoid;color:#0F172A;font-family:"Noto Sans Bengali","Tiro Bangla",sans-serif;text-align:center}
+.halkhataCard{box-sizing:border-box;--hk-p:#00374E;--hk-g:#B8860B;--hk-t:#0F766E;position:relative;background:linear-gradient(180deg,#FFFDF7,#fff 55%,#F8FAFC);border:3px solid var(--hk-p);border-radius:18px;padding:10px;box-shadow:0 12px 32px rgba(0,55,78,.12);overflow:hidden;page-break-inside:avoid;color:#0F172A;font-family:"Noto Sans Bengali","Tiro Bangla",sans-serif;text-align:center}
 .halkhataCard.blue{--hk-p:#0B4F6C;--hk-g:#1D4ED8;--hk-t:#0369A1}
 .halkhataCard.green{--hk-p:#14532D;--hk-g:#15803D;--hk-t:#0F766E}
-    .halkhataCard.bw{--hk-p:#111;--hk-g:#333;--hk-t:#444;background:#fff}.halkhataCard.bw .hk-inner{background:#fff}.halkhataCard.bw .hk-bismillah{color:#111}.halkhataCard.bw .hk-badge{background:#fff;color:#111;border-color:#111}.halkhataCard.bw .hk-due{background:#fff;border-color:#111}.halkhataCard.bw .hk-due-label,.halkhataCard.bw .hk-due-amount{color:#111}.halkhataCard.bw .hk-meta{background:#fff;border-color:#999}.halkhataCard.bw .hk-sub{color:#eee}.hk-sign img{max-height:44px;max-width:150px;display:block;margin:0 auto 2px;object-fit:contain}.layout3 .hk-sign img,.layout6 .hk-sign img{max-height:26px}
+    .halkhataCard.bw{--hk-p:#111;--hk-g:#333;--hk-t:#444;background:#fff}.halkhataCard.bw .hk-inner{background:#fff}.halkhataCard.bw .hk-bismillah{color:#111}.halkhataCard.bw .hk-badge{background:#fff;color:#111;border-color:#111}.halkhataCard.bw .hk-due{background:#fff;border-color:#111}.halkhataCard.bw .hk-due-label,.halkhataCard.bw .hk-due-amount{color:#111}.halkhataCard.bw .hk-meta{background:#fff;border-color:#999}.halkhataCard.bw .hk-banner{background:#fff;color:#111;border:2px solid #111;border-radius:14px;box-shadow:inset 0 0 0 3px #fff}.halkhataCard.bw .hk-emblem{background:#fff;border-color:#111}.halkhataCard.bw .hk-emblem svg rect{stroke:#111}.halkhataCard.bw .hk-emblem svg path{stroke:#111}.halkhataCard.bw .hk-sub{color:#333}.hk-sign img{max-height:44px;max-width:150px;display:block;margin:0 auto 2px;object-fit:contain}.layout3 .hk-sign img,.layout6 .hk-sign img{max-height:26px}
 .hk-inner{box-sizing:border-box;position:relative;border:2px solid var(--hk-g);border-radius:12px;padding:16px 20px 14px;height:100%;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(circle at top right,rgba(254,243,199,.42),transparent 45%),radial-gradient(circle at bottom left,rgba(209,250,229,.38),transparent 45%),#fff}
 .hk-corner{position:absolute;width:24px;height:24px;color:var(--hk-g);pointer-events:none}
 .hk-tl{top:5px;left:5px}.hk-tr{top:5px;right:5px;transform:scaleX(-1)}.hk-bl{bottom:5px;left:5px;transform:scaleY(-1)}.hk-br{bottom:5px;right:5px;transform:scale(-1,-1)}
@@ -1134,20 +1184,20 @@ function standaloneCardsHTML(cards, tpl, layout, title) {
 .hk-footer{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding-top:8px;border-top:1.5px dashed #CBD5E1;text-align:left}
 .hk-closing{font-size:14px;color:#334155;line-height:1.4}
 .hk-brand{font-family:"Tiro Bangla",serif;font-size:17px;font-weight:700;color:var(--hk-p)}
-.hk-sign{text-align:center;min-width:140px;border-top:1.5px solid #475569;padding-top:4px;font-size:12px;font-weight:600;color:#475569}
+.hk-sign{text-align:center;min-width:140px;padding-top:4px;font-size:12px;font-weight:600;color:#475569}.hk-sign-label{display:block;border-top:1.5px solid #475569;padding-top:3px}
 .cardsGrid{display:grid;gap:16px}
 .cardsGrid.layout1,.cardsGrid.layout2,.cardsGrid.layout3{grid-template-columns:1fr}
 .cardsGrid.layout4,.cardsGrid.layout6{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media print{
   header,nav,.noprint{display:none!important}
-  @page{size:A4;margin:8mm}
+  @page{size:A4;margin:5mm}
   body{background:#fff!important}
   main{padding:0!important;max-width:100%!important}
-  .cardsGrid{gap:4mm}
+  .cardsGrid{gap:3mm}
   .halkhataCard{box-shadow:none;margin:0}
-  .cardsGrid.layout1 .halkhataCard{height:281mm}
-  .cardsGrid.layout2 .halkhataCard,.cardsGrid.layout4 .halkhataCard{height:138.5mm}
-  .cardsGrid.layout3 .halkhataCard,.cardsGrid.layout6 .halkhataCard{height:91mm;padding:6px}
+  .cardsGrid.layout1 .halkhataCard{height:285mm}
+  .cardsGrid.layout2 .halkhataCard,.cardsGrid.layout4 .halkhataCard{height:141mm}
+  .cardsGrid.layout3 .halkhataCard,.cardsGrid.layout6 .halkhataCard{height:92mm;padding:6px}
   .layout3 .hk-inner,.layout6 .hk-inner{padding:8px 14px 14px;justify-content:flex-start}
   .layout3 .hk-bismillah,.layout6 .hk-bismillah{font-size:12px;margin-bottom:4px}
   .layout3 .hk-banner,.layout6 .hk-banner{padding:5px 10px;gap:8px}
@@ -1167,8 +1217,8 @@ function standaloneCardsHTML(cards, tpl, layout, title) {
   .layout3 .hk-footer,.layout6 .hk-footer{padding-top:3px;margin-top:auto}
   .layout3 .hk-closing{font-size:12px;line-height:1.4}.layout6 .hk-closing{font-size:10px;line-height:1.3}
   .layout3 .hk-brand{font-size:14px}.layout6 .hk-brand{font-size:11px}
-  .layout3 .hk-sign,.layout6 .hk-sign{min-width:100px;font-size:10px}
-  .layout4 .hk-title{font-size:20px}.layout4 .hk-due-amount{font-size:26px}.layout4 .hk-invite{font-size:13px}
+  .layout3 .hk-sign{min-width:130px;font-size:11px;padding-top:8px}.layout6 .hk-sign{min-width:100px;font-size:10px}.layout3 .hk-inner{padding:8px 16px 12px;min-height:0}.layout3 .hk-bismillah{font-size:14px;margin-bottom:6px}.layout3 .hk-banner{padding:6px 12px}.layout3 .hk-title{font-size:19px}.layout3 .hk-sub{font-size:12px}.layout3 .hk-badge{font-size:15px;padding:2px 16px}.layout3 .hk-name{font-size:17px}.layout3 .hk-guardian{font-size:12px}.layout3 .hk-invite{font-size:12px;line-height:1.4}.layout3 .hk-due{margin:5px auto 6px;padding:4px 12px}.layout3 .hk-due-amount{font-size:24px}.layout3 .hk-meta{padding:4px 10px;margin-bottom:5px}.layout3 .hk-footer{padding-top:6px}
+  .hk-footer{flex-shrink:0;min-height:14mm;margin-top:auto;padding-top:2mm;padding-bottom:1mm;gap:8mm;width:100%;box-sizing:border-box;position:relative;z-index:2}.hk-closing{flex:1;min-width:0;white-space:normal}.hk-sign{flex:0 0 42%;min-width:0;min-height:12mm;box-sizing:border-box;white-space:nowrap}.hk-inner{min-height:0}.layout3 .hk-inner{padding:6px 14px 10px}.layout3 .hk-bismillah{font-size:11px;margin-bottom:3px}.layout3 .hk-banner{padding:4px 10px}.layout3 .hk-title{font-size:17px}.layout3 .hk-sub{font-size:10px}.layout3 .hk-occasion{margin:4px 0 3px}.layout3 .hk-badge{font-size:12px;padding:1px 12px}.layout3 .hk-name{font-size:14px}.layout3 .hk-guardian{font-size:10px}.layout3 .hk-invite{font-size:11px;line-height:1.35;margin-top:3px}.layout3 .hk-due{margin:4px auto 4px;padding:3px 10px}.layout3 .hk-due-amount{font-size:21px}.layout3 .hk-due-label{font-size:10px}.layout3 .hk-meta{padding:3px 8px;margin-bottom:4px}.layout3 .hk-meta-value{font-size:11px}.layout3 .hk-meta-label{font-size:10px}.layout3 .hk-footer{min-height:11mm;padding-top:1.5mm}.layout3 .hk-sign{min-height:9mm;padding-top:5px;font-size:10px}.layout3 .hk-closing{font-size:11px;line-height:1.35}.layout3 .hk-brand{font-size:13px}.layout3 .hk-footer{align-items:flex-end}.layout3 .hk-sign{padding-top:16px}.layout3 .hk-sign{flex:0 0 34%;align-self:flex-end;padding-top:3px;margin-top:10px}.hk-sign{border-top:none!important}.hk-sign-label{display:block;border-top:1.5px solid #475569;padding-top:3px}.layout4 .hk-title{font-size:20px}.layout4 .hk-due-amount{font-size:26px}.layout4 .hk-invite{font-size:13px}
 }
 </style></head><body><div class="cardsGrid layout${layout}">${cards.map(c => cardHTML(c, tpl)).join("\n")}</div>
 <script>window.onload=()=>setTimeout(()=>window.print(),400)<\/script></body></html>`;
@@ -1482,13 +1532,13 @@ async function driveConnect() { try { await driveToken(true); toast("Google Driv
 async function driveFindBackup(token) { const q = encodeURIComponent("name='shastha-niloy-backup.json' and trashed=false"); const r = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)`, { headers: { Authorization: "Bearer " + token } }); const data = await r.json(); return data.files?.[0]?.id || ""; }
 async function driveBackup(manual) {
   if (!navigator.onLine) { if (manual) toast("অফলাইনে আছেন"); return; }
-  const token = await driveToken(!!manual); _savingBackup = true;
+  _backupBusy = true; net(); const token = await driveToken(!!manual); _savingBackup = true;
   try {
     const content = JSON.stringify(DB, null, 1); let fileId = DB.driveFileId || await driveFindBackup(token);
     if (fileId) { await fetch(`https://www.googleapis.com/upload/drive/v3/files/${fileId}?uploadType=media`, { method: "PATCH", headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" }, body: content }); }
     else { const boundary = "sn" + Date.now(); const body = `--${boundary}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify({ name: "shastha-niloy-backup.json", mimeType: "application/json" })}\r\n--${boundary}\r\nContent-Type: application/json\r\n\r\n${content}\r\n--${boundary}--`; const r = await fetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart", { method: "POST", headers: { Authorization: "Bearer " + token, "Content-Type": `multipart/related; boundary=${boundary}` }, body }); fileId = (await r.json()).id; }
-    DB.driveFileId = fileId; DB.lastBackup = new Date().toLocaleString("bn-BD") + " (Google Drive)"; audit("Google Drive ব্যাকআপ", ""); save(); toast("Google Drive-এ ব্যাকআপ হয়েছে"); if (currentView === "backup") render();
-  } catch (e) { if (manual) toast("Drive ব্যাকআপ হয়নি: " + e.message); } finally { _savingBackup = false; }
+    _backupPending = false; DB.driveFileId = fileId; DB.lastBackup = new Date().toLocaleString("bn-BD") + " (Google Drive)"; audit("Google Drive ব্যাকআপ", ""); save(); toast("Google Drive-এ ব্যাকআপ হয়েছে"); if (currentView === "backup") render();
+  } catch (e) { if (manual) toast("Drive ব্যাকআপ হয়নি: " + e.message); } finally { _savingBackup = false; _backupBusy = false; net(); }
 }
 async function driveRestore() {
   if (!confirm("Drive-এর ব্যাকআপ দিয়ে বর্তমান ডাটা বদলে যাবে। নিশ্চিত?")) return;
@@ -1518,28 +1568,93 @@ function showTut() {
 }
 function finishTut() { DB.onboarded = true; save(); closeModal(); }
 function maybeOnboard() { if (!DB.onboarded) startTutorial(); }
-const FAQ = [
-  ["বকেয়া ভুল দেখালে কী করব?", "রোগীর পেজে প্রতিটি এন্ট্রি যাচাই করুন। ভুল এন্ট্রি ‘বাতিল’ করে সঠিক এন্ট্রি যোগ করুন।"],
-  ["ডাটা কোথায় সেভ হয়?", "ডাটা এই ডিভাইসেই সেভ হয়। অন্য ফোনে নিতে Backup ফাইল ডাউনলোড করে Restore করুন।"],
-  ["কার্ড প্রিন্ট করব কীভাবে?", "কার্ড তৈরি করে ‘প্রিন্ট / PDF’ বাটনে চাপ দিন।"]
+const HELP_MAP = [
+  ["🏠 ড্যাশবোর্ড", [
+    ["ড্যাশবোর্ডে কী দেখা যায়", "মোট রোগী, মোট বকেয়া, মোট আদায়, আজকের আদায় ও আজকের বিল এক নজরে দেখা যায়। নিচে বকেয়া রোগীদের তালিকা ও সাম্প্রতিক লেনদেন থাকে।"],
+    ["দ্রুত খোঁজা", "ড্যাশবোর্ডের খোঁজার ঘরে রোগীর নাম লিখলেই তার বকেয়াসহ ফলাফল আসবে। নামে চাপ দিলে রোগীর পেজ খুলবে।"]
+  ]],
+  ["👥 রোগী ব্যবস্থাপনা", [
+    ["নতুন রোগী যোগ করা", "উপরে ‘নতুন রোগী’ বাটনে চাপ দিন → নাম, পিতা/স্বামীর নাম, গ্রাম, ঠিকানা, মোবাইল লিখুন → সংরক্ষণ করুন। একই নামে রোগী থাকলে অ্যাপ সতর্ক করবে।"],
+    ["রোগী খোঁজা ও ফিল্টার", "‘রোগী ও বকেয়া’ পেজে নাম, পিতার নাম, গ্রাম, মোবাইল বা আইডি দিয়ে খোঁজা যায়। গ্রাম অনুযায়ী ফিল্টারও করা যায়।"],
+    ["রোগীর তথ্য সম্পাদনা", "রোগীর পেজে ‘সম্পাদনা’ বাটনে চাপ দিয়ে নাম, গ্রাম, মোবাইল ইত্যাদি বদলানো যায়।"],
+    ["রোগী মুছে ফেলা", "রোগীর পেজে লাল ‘ডিলিট’ বাটন → সতর্কবার্তা দেখে রোগীর নাম হুবহু টাইপ করে নিশ্চিত করুন। মুছলে তার সব হিসাবও মুছে যাবে, তাই সাবধানে করুন।"]
+  ]],
+  ["📒 হিসাব (বিল ও জমা)", [
+    ["নতুন বিল / ওষুধ যোগ করা", "রোগীর পেজে ‘নতুন বিল / ওষুধ’ → তারিখ, বিবরণ, বিলের টাকা লিখুন। আংশিক টাকা পেলে ‘জমা’ ঘরেও লিখুন। বকেয়া নিজে নিজে হিসাব হবে।"],
+    ["টাকা জমা নেওয়া", "রোগীর পেজে ‘টাকা জমা নিন’ → তারিখ ও জমার পরিমাণ লিখুন। বকেয়া কমে যাবে।"],
+    ["এন্ট্রি সম্পাদনা ও বাতিল", "প্রতিটি এন্ট্রির পাশে সম্পাদনা ও বাতিল বাটন আছে। ভুল এন্ট্রি বাতিল করলে হিসাব থেকে বাদ যাবে, কিন্তু রেকর্ড থেকে যাবে।"],
+    ["তারিখের ক্রম বদলানো", "হিসাব তালিকার উপরের বাটনে চাপ দিলে সর্বশেষ তারিখ উপরে বা নিচে — যেভাবে চান সেভাবে দেখা যাবে। পছন্দটা অ্যাপ মনে রাখে।"],
+    ["হিসাব প্রিন্ট ও Excel", "রোগীর পেজে ‘প্রিন্ট’ বাটনে পুরো হিসাব ছাপা যায়। ‘Excel (CSV)’ বাটনে ফাইল ডাউনলোড হয়।"]
+  ]],
+  ["🗄️ আর্কাইভ", [
+    ["আর্কাইভ করা", "রোগীর বকেয়া শূন্য হলে ‘পুরোনো হিসাব আর্কাইভ করুন’ বাটন আসবে। আর্কাইভ করলে পেজ পরিষ্কার হবে, সারসংক্ষেপ থাকবে। বকেয়া থাকলে আর্কাইভ করা যাবে না।"],
+    ["আর্কাইভ দেখা ও বছর বাছাই", "‘আর্কাইভ দেখুন’ চাপলে পুরোনো হিসাব আসবে। বছর থেকে—বছর পর্যন্ত বেছে নির্দিষ্ট সময়ের আর্কাইভ দেখা যায়।"],
+    ["আর্কাইভ ফেরত আনা", "‘আর্কাইভ ফেরত আনুন’ চাপলে সব পুরোনো হিসাব আগের মতো ফিরে আসবে।"],
+    ["পুরোনো আর্কাইভ মোছা", "বছর বেছে ‘এই সময়ের আর্কাইভ মুছুন’ → কয়টি এন্ট্রি মুছবে তা দেখে DELETE টাইপ করে নিশ্চিত করুন। শুধু পরিশোধিত আর্কাইভই মোছা যায়।"]
+  ]],
+  ["📖 হালখাতা সেশন ও কার্ড", [
+    ["হালখাতা সেশন তৈরি", "‘হালখাতা সেশন’ পেজে নতুন সেশন তৈরি করুন (যেমন: হালখাতা ২০২৬)। সেশনে তখনকার বকেয়ার ছবি (স্ন্যাপশট) জমা থাকে, পরে টাকা জমা হলেও কার্ডের অঙ্ক বদলায় না।"],
+    ["কার্ড তৈরি করা", "‘হালখাতা কার্ড’ পেজে সেশন বাছুন → রোগী খুঁজে/গ্রাম ফিল্টার করে সিলেক্ট করুন → ‘কার্ড তৈরি করুন’। শুধু বকেয়া আছে এমন রোগীও বাছা যায়।"],
+    ["কার্ডের ডিজাইন বাছাই", "সোনালি, নীল, সবুজ ও সাদা-কালো (B/W) — চারটি ডিজাইন আছে। সাদা-কালোতে কালি কম লাগে। ডিজাইন বদলালে তৈরি কার্ডও সাথে সাথে বদলে যায়।"],
+    ["A4-তে কয়টি কার্ড", "প্রিন্টের আগে পেজে ১/২/৩/৪/৬টি কার্ড বাছা যায়। সাধারণত A4-তে ৩টি কার্ড সবচেয়ে সুবিধাজনক।"],
+    ["প্রিন্ট / PDF করা", "‘প্রিন্ট / PDF’ বাটনে চাপ দিন → কাগজ A4, স্কেল 100% রাখুন (Fit to page দেবেন না)। PDF হিসেবে সেভও করা যায়।"],
+    ["কার্ড ডাউনলোড", "একটি কার্ড, সব কার্ড এক ফাইলে, বা গ্রাম অনুযায়ী ফোল্ডারে ZIP — তিনভাবেই ডাউনলোড করা যায়।"],
+    ["স্বাক্ষরের ছবি", "সেটিংসে স্বাক্ষরের ছবি (৬০০×২০০ পিক্সেল, সাদা/স্বচ্ছ PNG) যোগ করলে সব কার্ডে দাগের উপরে স্বাক্ষর দেখাবে।"]
+  ]],
+  ["📥 Excel Import", [
+    ["পুরোনো Excel হিসাব আনা", "‘Excel Import’ পেজে পুরো ফোল্ডার, একাধিক ফাইল বা ZIP বেছে নিন। ফোল্ডারের নাম অনুযায়ী গ্রাম নিজে থেকে বসবে, চাইলে নির্দিষ্ট গ্রামও বেছে দেওয়া যায়।"],
+    ["প্রিভিউ ও অনুমোদন", "Import-এর আগে প্রিভিউতে রোগী, বকেয়া ও সতর্কবার্তা (তারিখের ভুল, ফাইলের নামের অঙ্কের অমিল) দেখা যাবে। গ্রাম বদলানো যাবে। অনুমোদন না দিলে কিছুই যোগ হবে না। মূল Excel ফাইল অপরিবর্তিত থাকে।"]
+  ]],
+  ["📊 রিপোর্ট", [
+    ["তারিখ অনুযায়ী রিপোর্ট", "‘রিপোর্ট’ পেজে একজন রোগী, একটি গ্রাম বা সব রোগী বেছে তারিখের সীমা দিন (আজ/এই মাস/গত মাস/এই বছর/সব সময়)। শুরুর ব্যালান্স, ওই সময়ের বিল-জমা ও শেষ ব্যালান্স দেখা যাবে।"],
+    ["রিপোর্ট প্রিন্ট ও CSV", "রিপোর্ট প্রিন্ট/PDF করা যায় এবং CSV ফাইল ডাউনলোড হয়। সব রোগীর হিসাব ও গ্রামভিত্তিক বকেয়ার সারসংক্ষেপও পাওয়া যায়।"]
+  ]],
+  ["☁️ ব্যাকআপ ও Restore", [
+    ["Google Drive অটো-ব্যাকআপ", "Backup পেজে Google Drive সংযোগ করে অটো-ব্যাকআপ চালু রাখলে প্রতিটি পরিবর্তনের পর নিজে থেকে ব্যাকআপ হবে। ইন্টারনেট না থাকলে ডিভাইসে সেভ থাকবে, অনলাইন হলেই ব্যাকআপ হয়ে যাবে।"],
+    ["ব্যাকআপ হয়েছে কিনা বোঝা", "উপরে হেডারে স্ট্যাটাস দেখা যায়: সবুজ ‘ব্যাকআপ হয়েছে · সময়’, কমলা ‘অফলাইন — অনলাইন হলেই ব্যাকআপ হবে’।"],
+    ["Drive থেকে Restore", "Backup পেজে ‘Drive থেকে Restore’ চাপলে Drive-এর ব্যাকআপ দিয়ে বর্তমান ডাটা বদলে যাবে। নিশ্চিত হয়ে করুন।"],
+    ["JSON ব্যাকআপ ফাইল", "Backup পেজ থেকে JSON ফাইল ডাউনলোড করে রাখা যায়, পরে সেই ফাইল দিয়ে Restore করা যায়। অন্য ফোন/কম্পিউটারে ডাটা নিতে এটা কাজে লাগে।"],
+    ["কার Drive-এ ব্যাকআপ যায়", "অ্যাপে যে Google অ্যাকাউন্ট দিয়ে সংযোগ করা হবে, ব্যাকআপ তার Drive-এই যাবে।"]
+  ]],
+  ["⚙️ সেটিংস", [
+    ["ক্লিনিকের তথ্য", "ক্লিনিকের নাম, ডাক্তারের নাম, ঠিকানা, ফোন ও কার্ডের লেখা বদলানো যায়।"],
+    ["গ্রাম ব্যবস্থাপনা", "গ্রাম যোগ, নাম বদল (রোগীদের গ্রামও বদলে যাবে) ও গ্রাম মোছা (রোগী মুছবে না) করা যায়।"],
+    ["PIN লক", "সেটিংসে PIN চালু করলে অ্যাপ খুলতে PIN লাগবে।"],
+    ["অডিট লগ", "কে কখন কী বদলেছে — যোগ, সম্পাদনা, বাতিল, আর্কাইভ, ব্যাকআপ — সব অডিট লগে লেখা থাকে।"],
+    ["অ্যাপ রিসেট (Danger Zone)", "সেটিংসের নিচে Danger Zone থেকে RESET টাইপ করে অ্যাপ ফ্রেশ করা যায়। রিসেটে শুধু এই ডিভাইসের ডাটা মুছবে, Google Drive-এর ব্যাকআপ অক্ষত থাকবে। রিসেটের আগে ব্যাকআপ ডাউনলোড করে নিন।"]
+  ]],
+  ["❓ সাধারণ প্রশ্ন", [
+    ["বকেয়া ভুল দেখালে কী করব?", "রোগীর পেজে প্রতিটি এন্ট্রি যাচাই করুন। ভুল এন্ট্রি বাতিল করে সঠিক এন্ট্রি যোগ করুন।"],
+    ["ডাটা কোথায় সেভ হয়?", "ডাটা এই ডিভাইসেই সেভ হয় এবং Google Drive-এ ব্যাকআপ হয়। অন্য ডিভাইসে নিতে Restore করুন।"],
+    ["ইন্টারনেট ছাড়া চলবে?", "প্রথমবার অনলাইনে খোলার পর সব ফিচার অফলাইনে চলবে। অনলাইন হলেই নতুন হিসাব Drive-এ ব্যাকআপ হয়ে যাবে।"],
+    ["কার্ডের PDF-এ লেখা কাটা পড়লে?", "প্রিন্টে A4 ও 100% স্কেল রাখুন, ‘Fit to page’ বন্ধ রাখুন। তবু সমস্যা হলে পেজে কার্ডের সংখ্যা কমিয়ে দেখুন।"]
+  ]]
 ];
 function vHelp(el) {
   el.innerHTML = `<div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
     <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
       <h2 class="font-headline text-headline-lg">ব্যবহার নির্দেশিকা</h2>
-      <button type="button" class="px-gutter-lg py-gutter-sm rounded-md bg-success text-on-success font-label text-label-lg" onclick="startTutorial()">টিউটোরিয়াল দেখুন</button>
+      <button type="button" class="px-gutter-lg py-gutter-sm rounded-md bg-success text-on-success font-label text-label-lg" onclick="startTutorial()">টিউটোরিয়াল দেখুন</button>
     </div>
-    <input id="helpQ" placeholder="সাহায্য খুঁজুন…" oninput="helpSearch(this.value)" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm">
-    <div id="helpOut" class="flex flex-col gap-gutter-sm"></div>
+    <input id="helpQ" placeholder="সাহায্য খুঁজুন… (যেমন: আর্কাইভ, ব্যাকআপ, কার্ড)" oninput="helpSearch(this.value)" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm">
+    <div id="helpOut" class="flex flex-col gap-gutter-md"></div>
   </div>`;
   helpSearch("");
 }
 function helpSearch(q) {
   q = (q || "").trim();
-  const tut = TUTORIAL.filter(([t, b]) => !q || t.includes(q) || b.includes(q));
-  const faq = FAQ.filter(([t, b]) => !q || t.includes(q) || b.includes(q));
-  document.getElementById("helpOut").innerHTML = tut.map(([t, b]) => `<div class="p-3 rounded-md bg-light-surface-container-low"><h4 class="font-title font-bold">${esc(t)}</h4><p class="text-body-md text-light-on-surface-variant">${esc(b)}</p></div>`).join("") +
-    (faq.length ? `<h3 class="font-headline text-headline-md mt-2">সাধারণ প্রশ্ন</h3>` + faq.map(([t, b]) => `<div class="p-3 rounded-md bg-light-surface-container-low"><h4 class="font-title font-bold">${esc(t)}</h4><p class="text-body-md text-light-on-surface-variant">${esc(b)}</p></div>`).join("") : "");
+  const out = HELP_MAP.map(([cat, items]) => {
+    const hit = items.filter(([t, b]) => !q || t.includes(q) || b.includes(q) || cat.includes(q));
+    if (!hit.length) return "";
+    return `<div class="rounded-lg border border-light-outline-variant overflow-hidden">
+      <div class="px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary font-headline text-title-lg">${esc(cat)}</div>
+      <div class="flex flex-col">${hit.map(([t, b]) => `<div class="px-gutter-md py-gutter-sm border-t border-light-outline-variant flex gap-gutter-sm">
+        <span class="text-light-primary font-bold shrink-0">›</span>
+        <div><h4 class="font-title font-bold">${esc(t)}</h4><p class="text-body-md text-light-on-surface-variant">${esc(b)}</p></div>
+      </div>`).join("")}</div>
+    </div>`;
+  }).join("");
+  document.getElementById("helpOut").innerHTML = out || `<p class="text-body-md text-light-on-surface-variant">কিছু পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।</p>`;
 }
 
 /* ---------- Settings ---------- */
