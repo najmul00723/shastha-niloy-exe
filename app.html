@@ -203,8 +203,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .hk-brand{font-family:"Tiro Bangla",serif;font-size:17px;font-weight:700;color:var(--hk-p)}
     .hk-sign{text-align:center;min-width:140px;padding-top:4px;font-size:12px;font-weight:600;color:#475569}.hk-sign-label{display:block;border-top:1.5px solid #475569;padding-top:3px}
     .cardsGrid{display:grid;gap:16px}
-    .cardsGrid.layout1,.cardsGrid.layout2,.cardsGrid.layout3{grid-template-columns:1fr}
-    .cardsGrid.layout4,.cardsGrid.layout6{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .cardsGrid.layout1,.cardsGrid.layout2,.cardsGrid.layout3,.cardsGrid.layout4{grid-template-columns:1fr}
+    .cardsGrid.layout6{grid-template-columns:repeat(2,minmax(0,1fr))}
     @media print{
       header,nav,.noprint{display:none!important}
       @page{size:A4;margin:5mm}
@@ -213,7 +213,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       .cardsGrid{gap:3mm}
       .halkhataCard{box-shadow:none;margin:0}
       .cardsGrid.layout1 .halkhataCard{height:285mm}
-      .cardsGrid.layout2 .halkhataCard,.cardsGrid.layout4 .halkhataCard{height:141mm}
+      .cardsGrid.layout2 .halkhataCard{height:141mm}
+      .cardsGrid.layout4 .halkhataCard{height:68.5mm;padding:5px}
       .cardsGrid.layout3 .halkhataCard,.cardsGrid.layout6 .halkhataCard{height:92mm;padding:6px}
       .layout3 .hk-inner,.layout6 .hk-inner{padding:8px 14px 14px;justify-content:flex-start}
       .layout3 .hk-bismillah,.layout6 .hk-bismillah{font-size:12px;margin-bottom:4px}
@@ -235,7 +236,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       .layout3 .hk-closing{font-size:12px;line-height:1.4}.layout6 .hk-closing{font-size:10px;line-height:1.3}
       .layout3 .hk-brand{font-size:14px}.layout6 .hk-brand{font-size:11px}
       .layout3 .hk-sign{min-width:130px;font-size:11px;padding-top:8px}.layout6 .hk-sign{min-width:100px;font-size:10px}.layout3 .hk-inner{padding:8px 16px 12px;min-height:0}.layout3 .hk-bismillah{font-size:14px;margin-bottom:6px}.layout3 .hk-banner{padding:6px 12px}.layout3 .hk-title{font-size:19px}.layout3 .hk-sub{font-size:12px}.layout3 .hk-badge{font-size:15px;padding:2px 16px}.layout3 .hk-name{font-size:17px}.layout3 .hk-guardian{font-size:12px}.layout3 .hk-invite{font-size:12px;line-height:1.4}.layout3 .hk-due{margin:5px auto 6px;padding:4px 12px}.layout3 .hk-due-amount{font-size:24px}.layout3 .hk-meta{padding:4px 10px;margin-bottom:5px}.layout3 .hk-footer{padding-top:6px}
-      .hk-footer{flex-shrink:0;min-height:14mm;margin-top:auto;padding-top:2mm;padding-bottom:1mm;gap:8mm;width:100%;box-sizing:border-box;position:relative;z-index:2}.hk-closing{flex:1;min-width:0;white-space:normal}.hk-sign{flex:0 0 42%;min-width:0;min-height:12mm;box-sizing:border-box;white-space:nowrap}.hk-inner{min-height:0}.layout3 .hk-inner{padding:6px 14px 10px}.layout3 .hk-bismillah{font-size:11px;margin-bottom:3px}.layout3 .hk-banner{padding:4px 10px}.layout3 .hk-title{font-size:17px}.layout3 .hk-sub{font-size:10px}.layout3 .hk-occasion{margin:4px 0 3px}.layout3 .hk-badge{font-size:12px;padding:1px 12px}.layout3 .hk-name{font-size:14px}.layout3 .hk-guardian{font-size:10px}.layout3 .hk-invite{font-size:11px;line-height:1.35;margin-top:3px}.layout3 .hk-due{margin:4px auto 4px;padding:3px 10px}.layout3 .hk-due-amount{font-size:21px}.layout3 .hk-due-label{font-size:10px}.layout3 .hk-meta{padding:3px 8px;margin-bottom:4px}.layout3 .hk-meta-value{font-size:11px}.layout3 .hk-meta-label{font-size:10px}.layout3 .hk-footer{min-height:11mm;padding-top:1.5mm}.layout3 .hk-sign{min-height:9mm;padding-top:5px;font-size:10px}.layout3 .hk-closing{font-size:11px;line-height:1.35}.layout3 .hk-brand{font-size:13px}.layout3 .hk-footer{align-items:flex-end}.layout3 .hk-sign{padding-top:16px}.layout3 .hk-sign{flex:0 0 34%;align-self:flex-end;padding-top:3px;margin-top:10px}.hk-sign{border-top:none!important}.hk-sign-label{display:block;border-top:1.5px solid #475569;padding-top:3px}.layout4 .hk-title{font-size:20px}.layout4 .hk-due-amount{font-size:26px}.layout4 .hk-invite{font-size:13px}
+      .hk-footer{flex-shrink:0;min-height:14mm;margin-top:auto;padding-top:2mm;padding-bottom:1mm;gap:8mm;width:100%;box-sizing:border-box;position:relative;z-index:2}.hk-closing{flex:1;min-width:0;white-space:normal}.hk-sign{flex:0 0 42%;min-width:0;min-height:12mm;box-sizing:border-box;white-space:nowrap}.hk-inner{min-height:0}.layout3 .hk-inner{padding:6px 14px 10px}.layout3 .hk-bismillah{font-size:11px;margin-bottom:3px}.layout3 .hk-banner{padding:4px 10px}.layout3 .hk-title{font-size:17px}.layout3 .hk-sub{font-size:10px}.layout3 .hk-occasion{margin:4px 0 3px}.layout3 .hk-badge{font-size:12px;padding:1px 12px}.layout3 .hk-name{font-size:14px}.layout3 .hk-guardian{font-size:10px}.layout3 .hk-invite{font-size:11px;line-height:1.35;margin-top:3px}.layout3 .hk-due{margin:4px auto 4px;padding:3px 10px}.layout3 .hk-due-amount{font-size:21px}.layout3 .hk-due-label{font-size:10px}.layout3 .hk-meta{padding:3px 8px;margin-bottom:4px}.layout3 .hk-meta-value{font-size:11px}.layout3 .hk-meta-label{font-size:10px}.layout3 .hk-footer{min-height:11mm;padding-top:1.5mm}.layout3 .hk-sign{min-height:9mm;padding-top:5px;font-size:10px}.layout3 .hk-closing{font-size:11px;line-height:1.35}.layout3 .hk-brand{font-size:13px}.layout3 .hk-footer{align-items:flex-end}.layout3 .hk-sign{padding-top:16px}.layout3 .hk-sign{flex:0 0 34%;align-self:flex-end;padding-top:3px;margin-top:10px}.hk-sign{border-top:none!important}.hk-sign-label{display:block;border-top:1.5px solid #475569;padding-top:3px}.layout4 .hk-inner{padding:5px 14px 8px;min-height:0;justify-content:flex-start}.layout4 .hk-bismillah{font-size:10px;margin-bottom:2px}.layout4 .hk-banner{padding:3px 10px;gap:8px}.layout4 .hk-emblem{width:22px;height:22px}.layout4 .hk-title{font-size:16px}.layout4 .hk-sub{font-size:9px}.layout4 .hk-occasion{margin:3px 0 2px}.layout4 .hk-badge{font-size:11px;padding:0 10px}.layout4 .hk-name{font-size:13px}.layout4 .hk-guardian{font-size:9px}.layout4 .hk-invite{font-size:10px;line-height:1.3;margin-top:2px}.layout4 .hk-due{margin:3px auto 3px;padding:2px 10px}.layout4 .hk-due-amount{font-size:19px}.layout4 .hk-due-label{font-size:9px}.layout4 .hk-meta{padding:2px 8px;margin-bottom:3px}.layout4 .hk-meta-value{font-size:10px}.layout4 .hk-meta-label{font-size:9px}.layout4 .hk-footer{min-height:9mm;padding-top:1mm;align-items:flex-end}.layout4 .hk-sign{flex:0 0 34%;align-self:flex-end;min-height:7mm;padding-top:2px;margin-top:6px;font-size:9px}.layout4 .hk-sign img{max-height:18px}.layout4 .hk-closing{font-size:10px;line-height:1.3}.layout4 .hk-brand{font-size:12px}.layout4 .hk-inner{padding:4px 12px 6px}.layout4 .hk-bismillah{font-size:9px;margin-bottom:1px}.layout4 .hk-banner{padding:2px 8px}.layout4 .hk-title{font-size:14px}.layout4 .hk-sub{font-size:8px}.layout4 .hk-occasion{margin:2px 0 1px}.layout4 .hk-badge{font-size:10px;padding:0 8px}.layout4 .hk-name{font-size:12px;line-height:1.25}.layout4 .hk-guardian{font-size:8px}.layout4 .hk-invite{font-size:9px;line-height:1.25;margin-top:1px}.layout4 .hk-due{margin:2px auto 2px;padding:1px 8px}.layout4 .hk-due-amount{font-size:16px;line-height:1.15}.layout4 .hk-due-label{font-size:8px}.layout4 .hk-meta{padding:1px 6px;margin-bottom:2px}.layout4 .hk-meta-value{font-size:9px}.layout4 .hk-meta-label{font-size:8px}.layout4 .hk-footer{min-height:8mm;padding-top:1mm;padding-bottom:1mm}.layout4 .hk-sign{min-height:6mm;margin-top:4px;font-size:8px}.layout4 .hk-sign img{max-height:14px}.layout4 .hk-closing{font-size:9px}.layout4 .hk-brand{font-size:11px}
     }
   </style>
 </head>
@@ -748,6 +749,8 @@ function patientForm(id) {
     <div class="flex flex-col gap-gutter-sm">
       <div><label class="block font-label text-label-lg text-light-on-surface mb-1">রোগীর নাম *</label><input id="f_name" value="${esc(p.name)}" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm"></div>
       <div><label class="block font-label text-label-lg text-light-on-surface mb-1">পিতা / স্বামীর নাম</label><input id="f_father" value="${esc(p.father)}" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm"></div>
+      <div><label class="block font-label text-label-lg text-light-on-surface mb-1">কার্ডের জন্য বাংলা নাম</label><input id="f_bnName" value="${esc(p.bnName || "")}" placeholder="যেমন: আবেদ আলী" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm"></div>
+      <div><label class="block font-label text-label-lg text-light-on-surface mb-1">কার্ডের জন্য পিতার বাংলা নাম</label><input id="f_bnFather" value="${esc(p.bnFather || "")}" placeholder="যেমন: পিতা: নেদা বিশ্বাস" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm"></div>
       <div>
         <label class="block font-label text-label-lg text-light-on-surface mb-1">গ্রাম / এলাকা</label>
         <select id="f_villageSel" onchange="document.getElementById('f_villageNew').style.display=this.value==='__new__'?'block':'none'" class="w-full rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm">
@@ -777,6 +780,8 @@ function savePatient(id) {
   const data = {
     name,
     father: document.getElementById("f_father").value.trim(),
+    bnName: document.getElementById("f_bnName").value.trim(),
+    bnFather: document.getElementById("f_bnFather").value.trim(),
     village,
     address: document.getElementById("f_address").value.trim(),
     mobile: document.getElementById("f_mobile").value.trim(),
@@ -1103,6 +1108,8 @@ function vCards(el) {
       <select id="cardSess" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm">${DB.sessions.length ? DB.sessions.map(s => `<option value="${s.id}">${esc(s.name)} (${fmtDate(s.date)})</option>`).join("") : '<option value="">কোনো সেশন নেই — আগে সেশন তৈরি করুন</option>'}</select>
       <select id="cardTpl" onchange="cardTplChanged(this.value)" class="rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm"><option value="" ${lastCardTpl===""?"selected":""}>সোনালি ডিজাইন</option><option value="blue" ${lastCardTpl==="blue"?"selected":""}>নীল ডিজাইন</option><option value="green" ${lastCardTpl==="green"?"selected":""}>সবুজ ডিজাইন</option><option value="bw" ${lastCardTpl==="bw"?"selected":""}>সাদা-কালো (B/W)</option></select>
       <label class="inline-flex items-center gap-2 font-label text-label-lg"><input type="checkbox" id="cardOnlyDue" checked class="rounded text-light-primary"> শুধু বকেয়া রোগী</label>
+      <label class="inline-flex items-center gap-2 font-label text-label-lg"><input type="checkbox" id="cardBnToggle" onchange="cardList()" class="rounded text-light-primary"> কার্ডে বাংলা নাম লিখুন</label>
+      <label class="flex flex-col gap-1 font-label text-label-lg">ন্যূনতম বকেয়া (টাকা)<input type="number" id="cardMinDue" min="0" placeholder="যেমন ১০০" oninput="cardList()" class="w-36 rounded-md border border-light-outline-variant px-gutter-sm py-gutter-xs"></label>
     </div>
     <div class="flex flex-col sm:flex-row gap-gutter-sm">
       <input id="cardQ" placeholder="নাম দিয়ে খুঁজুন" oninput="cardList()" class="flex-1 rounded-md border border-light-outline-variant px-gutter-md py-gutter-sm">
@@ -1115,6 +1122,7 @@ function vCards(el) {
           <option value="1">১টি (বড় কার্ড)</option><option value="2" selected>২টি</option><option value="3">৩টি</option><option value="4">৪টি</option><option value="6">৬টি (ছোট কার্ড)</option>
         </select>
       </label>
+      <span id="cardSelCount" class="inline-flex items-center gap-1 px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">সিলেক্ট করা কার্ড: ০টি</span>
       <button type="button" class="px-gutter-lg py-gutter-sm rounded-md bg-warning text-on-warning font-label text-label-lg" onclick="makeCards()">কার্ড তৈরি করুন</button>
       <button type="button" class="px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg" onclick="window.print()">প্রিন্ট / PDF (A4)</button>
       <button type="button" class="px-gutter-md py-gutter-sm rounded-md bg-success text-on-success font-label text-label-lg" onclick="downloadCardsZip()">সব কার্ড ZIP ডাউনলোড</button>
@@ -1127,14 +1135,29 @@ function vCards(el) {
 }
 function cardList() {
   const q = (document.getElementById("cardQ").value || "").toLowerCase(), v = document.getElementById("cardVillage").value, od = document.getElementById("cardOnlyDue").checked;
-  const list = DB.patients.map(p => ({ p, d: patientDue(p) })).filter(({ p, d }) => (!od || d > 0) && (!v || p.village === v) && (!q || p.name.toLowerCase().includes(q))).sort((a, b) => b.d - a.d);
+  const minDue = parseFloat(document.getElementById("cardMinDue")?.value) || 0;
+  const bnOn = document.getElementById("cardBnToggle")?.checked;
+  const list = DB.patients.map(p => ({ p, d: patientDue(p) })).filter(({ p, d }) => (!od || d > 0) && d >= minDue && (!v || p.village === v) && (!q || p.name.toLowerCase().includes(q))).sort((a, b) => b.d - a.d);
   document.getElementById("cardPick").innerHTML = list.length ? list.map(({ p, d }) => `
     <label class="flex items-center justify-between px-gutter-md py-gutter-sm hover:bg-light-surface-container-low cursor-pointer">
-      <span class="flex items-center gap-gutter-sm"><input type="checkbox" class="cardSel rounded text-light-primary" value="${p.id}"> <b>${esc(p.name)}</b> · <span class="text-light-on-surface-variant">${esc(p.village || "")}</span></span>
+      <span class="flex flex-wrap items-center gap-gutter-sm"><input type="checkbox" class="cardSel rounded text-light-primary" onchange="updateCardCount()" value="${p.id}"> <b>${esc(p.name)}</b> · <span class="text-light-on-surface-variant">${esc(p.village || "")}</span>
+      ${bnOn ? `<span class="flex flex-wrap items-center gap-1 text-body-md text-light-on-surface-variant">মূল নাম: <b>${esc(p.name)}</b>${p.father ? " · " + esc(p.father) : ""} →</span>
+      <input placeholder="কার্ডে বাংলা নাম" value="${esc(p.bnName || "")}" onchange="setBnName('${p.id}','bnName',this.value)" onclick="event.stopPropagation()" class="w-36 rounded-md border border-light-outline-variant px-2 py-1 text-body-md">
+      <input placeholder="পিতার বাংলা নাম" value="${esc(p.bnFather || "")}" onchange="setBnName('${p.id}','bnFather',this.value)" onclick="event.stopPropagation()" class="w-36 rounded-md border border-light-outline-variant px-2 py-1 text-body-md">` : ""}</span>
       <span class="font-bold text-light-error tabular-nums">${tk(d)}</span>
     </label>`).join("") : `<p class="p-gutter-md text-light-on-surface-variant">কোনো রোগী নেই</p>`;
+  updateCardCount();
 }
-function selectAllCards(on) { document.querySelectorAll(".cardSel").forEach(c => c.checked = on); }
+function setBnName(pid, field, val) {
+  const p = DB.patients.find(x => x.id === pid); if (!p) return;
+  p[field] = val.trim(); save(); toast("বাংলা নাম সংরক্ষিত হয়েছে");
+}
+function updateCardCount() {
+  const n = document.querySelectorAll(".cardSel:checked").length;
+  const el = document.getElementById("cardSelCount");
+  if (el) el.textContent = "সিলেক্ট করা কার্ড: " + bn(n) + "টি";
+}
+function selectAllCards(on) { document.querySelectorAll(".cardSel").forEach(c => c.checked = on); updateCardCount(); }
 function cardHTML(c, tpl) {
   return `<div class="halkhataCard ${tpl}"><div class="hk-inner">
     <svg class="hk-corner hk-tl" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 24V8C2 4.686 4.686 2 8 2H24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="8" cy="8" r="2.5" fill="currentColor"/></svg><svg class="hk-corner hk-tr" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 24V8C2 4.686 4.686 2 8 2H24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="8" cy="8" r="2.5" fill="currentColor"/></svg><svg class="hk-corner hk-bl" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 24V8C2 4.686 4.686 2 8 2H24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="8" cy="8" r="2.5" fill="currentColor"/></svg><svg class="hk-corner hk-br" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 24V8C2 4.686 4.686 2 8 2H24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="8" cy="8" r="2.5" fill="currentColor"/></svg>
@@ -1186,8 +1209,8 @@ function standaloneCardsHTML(cards, tpl, layout, title) {
 .hk-brand{font-family:"Tiro Bangla",serif;font-size:17px;font-weight:700;color:var(--hk-p)}
 .hk-sign{text-align:center;min-width:140px;padding-top:4px;font-size:12px;font-weight:600;color:#475569}.hk-sign-label{display:block;border-top:1.5px solid #475569;padding-top:3px}
 .cardsGrid{display:grid;gap:16px}
-.cardsGrid.layout1,.cardsGrid.layout2,.cardsGrid.layout3{grid-template-columns:1fr}
-.cardsGrid.layout4,.cardsGrid.layout6{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cardsGrid.layout1,.cardsGrid.layout2,.cardsGrid.layout3,.cardsGrid.layout4{grid-template-columns:1fr}
+.cardsGrid.layout6{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media print{
   header,nav,.noprint{display:none!important}
   @page{size:A4;margin:5mm}
@@ -1196,7 +1219,8 @@ function standaloneCardsHTML(cards, tpl, layout, title) {
   .cardsGrid{gap:3mm}
   .halkhataCard{box-shadow:none;margin:0}
   .cardsGrid.layout1 .halkhataCard{height:285mm}
-  .cardsGrid.layout2 .halkhataCard,.cardsGrid.layout4 .halkhataCard{height:141mm}
+  .cardsGrid.layout2 .halkhataCard{height:141mm}
+      .cardsGrid.layout4 .halkhataCard{height:68.5mm;padding:5px}
   .cardsGrid.layout3 .halkhataCard,.cardsGrid.layout6 .halkhataCard{height:92mm;padding:6px}
   .layout3 .hk-inner,.layout6 .hk-inner{padding:8px 14px 14px;justify-content:flex-start}
   .layout3 .hk-bismillah,.layout6 .hk-bismillah{font-size:12px;margin-bottom:4px}
@@ -1218,7 +1242,7 @@ function standaloneCardsHTML(cards, tpl, layout, title) {
   .layout3 .hk-closing{font-size:12px;line-height:1.4}.layout6 .hk-closing{font-size:10px;line-height:1.3}
   .layout3 .hk-brand{font-size:14px}.layout6 .hk-brand{font-size:11px}
   .layout3 .hk-sign{min-width:130px;font-size:11px;padding-top:8px}.layout6 .hk-sign{min-width:100px;font-size:10px}.layout3 .hk-inner{padding:8px 16px 12px;min-height:0}.layout3 .hk-bismillah{font-size:14px;margin-bottom:6px}.layout3 .hk-banner{padding:6px 12px}.layout3 .hk-title{font-size:19px}.layout3 .hk-sub{font-size:12px}.layout3 .hk-badge{font-size:15px;padding:2px 16px}.layout3 .hk-name{font-size:17px}.layout3 .hk-guardian{font-size:12px}.layout3 .hk-invite{font-size:12px;line-height:1.4}.layout3 .hk-due{margin:5px auto 6px;padding:4px 12px}.layout3 .hk-due-amount{font-size:24px}.layout3 .hk-meta{padding:4px 10px;margin-bottom:5px}.layout3 .hk-footer{padding-top:6px}
-  .hk-footer{flex-shrink:0;min-height:14mm;margin-top:auto;padding-top:2mm;padding-bottom:1mm;gap:8mm;width:100%;box-sizing:border-box;position:relative;z-index:2}.hk-closing{flex:1;min-width:0;white-space:normal}.hk-sign{flex:0 0 42%;min-width:0;min-height:12mm;box-sizing:border-box;white-space:nowrap}.hk-inner{min-height:0}.layout3 .hk-inner{padding:6px 14px 10px}.layout3 .hk-bismillah{font-size:11px;margin-bottom:3px}.layout3 .hk-banner{padding:4px 10px}.layout3 .hk-title{font-size:17px}.layout3 .hk-sub{font-size:10px}.layout3 .hk-occasion{margin:4px 0 3px}.layout3 .hk-badge{font-size:12px;padding:1px 12px}.layout3 .hk-name{font-size:14px}.layout3 .hk-guardian{font-size:10px}.layout3 .hk-invite{font-size:11px;line-height:1.35;margin-top:3px}.layout3 .hk-due{margin:4px auto 4px;padding:3px 10px}.layout3 .hk-due-amount{font-size:21px}.layout3 .hk-due-label{font-size:10px}.layout3 .hk-meta{padding:3px 8px;margin-bottom:4px}.layout3 .hk-meta-value{font-size:11px}.layout3 .hk-meta-label{font-size:10px}.layout3 .hk-footer{min-height:11mm;padding-top:1.5mm}.layout3 .hk-sign{min-height:9mm;padding-top:5px;font-size:10px}.layout3 .hk-closing{font-size:11px;line-height:1.35}.layout3 .hk-brand{font-size:13px}.layout3 .hk-footer{align-items:flex-end}.layout3 .hk-sign{padding-top:16px}.layout3 .hk-sign{flex:0 0 34%;align-self:flex-end;padding-top:3px;margin-top:10px}.hk-sign{border-top:none!important}.hk-sign-label{display:block;border-top:1.5px solid #475569;padding-top:3px}.layout4 .hk-title{font-size:20px}.layout4 .hk-due-amount{font-size:26px}.layout4 .hk-invite{font-size:13px}
+  .hk-footer{flex-shrink:0;min-height:14mm;margin-top:auto;padding-top:2mm;padding-bottom:1mm;gap:8mm;width:100%;box-sizing:border-box;position:relative;z-index:2}.hk-closing{flex:1;min-width:0;white-space:normal}.hk-sign{flex:0 0 42%;min-width:0;min-height:12mm;box-sizing:border-box;white-space:nowrap}.hk-inner{min-height:0}.layout3 .hk-inner{padding:6px 14px 10px}.layout3 .hk-bismillah{font-size:11px;margin-bottom:3px}.layout3 .hk-banner{padding:4px 10px}.layout3 .hk-title{font-size:17px}.layout3 .hk-sub{font-size:10px}.layout3 .hk-occasion{margin:4px 0 3px}.layout3 .hk-badge{font-size:12px;padding:1px 12px}.layout3 .hk-name{font-size:14px}.layout3 .hk-guardian{font-size:10px}.layout3 .hk-invite{font-size:11px;line-height:1.35;margin-top:3px}.layout3 .hk-due{margin:4px auto 4px;padding:3px 10px}.layout3 .hk-due-amount{font-size:21px}.layout3 .hk-due-label{font-size:10px}.layout3 .hk-meta{padding:3px 8px;margin-bottom:4px}.layout3 .hk-meta-value{font-size:11px}.layout3 .hk-meta-label{font-size:10px}.layout3 .hk-footer{min-height:11mm;padding-top:1.5mm}.layout3 .hk-sign{min-height:9mm;padding-top:5px;font-size:10px}.layout3 .hk-closing{font-size:11px;line-height:1.35}.layout3 .hk-brand{font-size:13px}.layout3 .hk-footer{align-items:flex-end}.layout3 .hk-sign{padding-top:16px}.layout3 .hk-sign{flex:0 0 34%;align-self:flex-end;padding-top:3px;margin-top:10px}.hk-sign{border-top:none!important}.hk-sign-label{display:block;border-top:1.5px solid #475569;padding-top:3px}.layout4 .hk-inner{padding:5px 14px 8px;min-height:0;justify-content:flex-start}.layout4 .hk-bismillah{font-size:10px;margin-bottom:2px}.layout4 .hk-banner{padding:3px 10px;gap:8px}.layout4 .hk-emblem{width:22px;height:22px}.layout4 .hk-title{font-size:16px}.layout4 .hk-sub{font-size:9px}.layout4 .hk-occasion{margin:3px 0 2px}.layout4 .hk-badge{font-size:11px;padding:0 10px}.layout4 .hk-name{font-size:13px}.layout4 .hk-guardian{font-size:9px}.layout4 .hk-invite{font-size:10px;line-height:1.3;margin-top:2px}.layout4 .hk-due{margin:3px auto 3px;padding:2px 10px}.layout4 .hk-due-amount{font-size:19px}.layout4 .hk-due-label{font-size:9px}.layout4 .hk-meta{padding:2px 8px;margin-bottom:3px}.layout4 .hk-meta-value{font-size:10px}.layout4 .hk-meta-label{font-size:9px}.layout4 .hk-footer{min-height:9mm;padding-top:1mm;align-items:flex-end}.layout4 .hk-sign{flex:0 0 34%;align-self:flex-end;min-height:7mm;padding-top:2px;margin-top:6px;font-size:9px}.layout4 .hk-sign img{max-height:18px}.layout4 .hk-closing{font-size:10px;line-height:1.3}.layout4 .hk-brand{font-size:12px}.layout4 .hk-inner{padding:4px 12px 6px}.layout4 .hk-bismillah{font-size:9px;margin-bottom:1px}.layout4 .hk-banner{padding:2px 8px}.layout4 .hk-title{font-size:14px}.layout4 .hk-sub{font-size:8px}.layout4 .hk-occasion{margin:2px 0 1px}.layout4 .hk-badge{font-size:10px;padding:0 8px}.layout4 .hk-name{font-size:12px;line-height:1.25}.layout4 .hk-guardian{font-size:8px}.layout4 .hk-invite{font-size:9px;line-height:1.25;margin-top:1px}.layout4 .hk-due{margin:2px auto 2px;padding:1px 8px}.layout4 .hk-due-amount{font-size:16px;line-height:1.15}.layout4 .hk-due-label{font-size:8px}.layout4 .hk-meta{padding:1px 6px;margin-bottom:2px}.layout4 .hk-meta-value{font-size:9px}.layout4 .hk-meta-label{font-size:8px}.layout4 .hk-footer{min-height:8mm;padding-top:1mm;padding-bottom:1mm}.layout4 .hk-sign{min-height:6mm;margin-top:4px;font-size:8px}.layout4 .hk-sign img{max-height:14px}.layout4 .hk-closing{font-size:9px}.layout4 .hk-brand{font-size:11px}
 }
 </style></head><body><div class="cardsGrid layout${layout}">${cards.map(c => cardHTML(c, tpl)).join("\n")}</div>
 <script>window.onload=()=>setTimeout(()=>window.print(),400)<\/script></body></html>`;
@@ -1231,7 +1255,7 @@ function makeCards() {
   lastCardLayout = document.getElementById("cardLayout").value;
   lastMadeCards = ids.map(id => {
     const p = DB.patients.find(x => x.id === id);
-    const snap = { patientId: p.id, name: p.name, father: p.father, address: p.address, village: p.village, session: sess ? sess.name : "", date: sess ? sess.date : today(), due: patientDue(p), generatedAt: new Date().toISOString() };
+    const snap = { patientId: p.id, name: p.bnName || p.name, father: p.bnFather || p.father, address: p.address, village: p.village, session: sess ? sess.name : "", date: sess ? sess.date : today(), due: patientDue(p), generatedAt: new Date().toISOString() };
     DB.cards.unshift(snap); return snap;
   });
   audit("হালখাতা কার্ড তৈরি", bn(lastMadeCards.length) + "টি"); save();
@@ -1595,8 +1619,10 @@ const HELP_MAP = [
   ["📖 হালখাতা সেশন ও কার্ড", [
     ["হালখাতা সেশন তৈরি", "‘হালখাতা সেশন’ পেজে নতুন সেশন তৈরি করুন (যেমন: হালখাতা ২০২৬)। সেশনে তখনকার বকেয়ার ছবি (স্ন্যাপশট) জমা থাকে, পরে টাকা জমা হলেও কার্ডের অঙ্ক বদলায় না।"],
     ["কার্ড তৈরি করা", "‘হালখাতা কার্ড’ পেজে সেশন বাছুন → রোগী খুঁজে/গ্রাম ফিল্টার করে সিলেক্ট করুন → ‘কার্ড তৈরি করুন’। শুধু বকেয়া আছে এমন রোগীও বাছা যায়।"],
+    ["কার্ডে বাংলা নাম", "রোগীর তথ্যে ‘কার্ডের জন্য বাংলা নাম’ ও ‘পিতার বাংলা নাম’ লিখলে কার্ডে সেটাই ছাপা হবে, অ্যাপের ভেতরে ইংরেজি নামই থাকবে। কার্ড তৈরির পেজের তালিকা থেকেও সরাসরি বাংলা নাম লিখে দেওয়া যায়, একবার লিখলে মনে থাকবে।"],
     ["কার্ডের ডিজাইন বাছাই", "সোনালি, নীল, সবুজ ও সাদা-কালো (B/W) — চারটি ডিজাইন আছে। সাদা-কালোতে কালি কম লাগে। ডিজাইন বদলালে তৈরি কার্ডও সাথে সাথে বদলে যায়।"],
     ["A4-তে কয়টি কার্ড", "প্রিন্টের আগে পেজে ১/২/৩/৪/৬টি কার্ড বাছা যায়। সাধারণত A4-তে ৩টি কার্ড সবচেয়ে সুবিধাজনক।"],
+    ["ন্যূনতম বকেয়া বেছে কার্ড", "কার্ড তৈরির পেজে ‘ন্যূনতম বকেয়া’ ঘরে অঙ্ক বসালে তার নিচে বকেয়া থাকা রোগীরা তালিকায় আসবে না। যেমন ১০০ বসালে শুধু ১০০ টাকা বা বেশি বকেয়ার রোগীদের কার্ড হবে। ফাঁকা রাখলে সবাই আসবে।"],
     ["প্রিন্ট / PDF করা", "‘প্রিন্ট / PDF’ বাটনে চাপ দিন → কাগজ A4, স্কেল 100% রাখুন (Fit to page দেবেন না)। PDF হিসেবে সেভও করা যায়।"],
     ["কার্ড ডাউনলোড", "একটি কার্ড, সব কার্ড এক ফাইলে, বা গ্রাম অনুযায়ী ফোল্ডারে ZIP — তিনভাবেই ডাউনলোড করা যায়।"],
     ["স্বাক্ষরের ছবি", "সেটিংসে স্বাক্ষরের ছবি (৬০০×২০০ পিক্সেল, সাদা/স্বচ্ছ PNG) যোগ করলে সব কার্ডে দাগের উপরে স্বাক্ষর দেখাবে।"]
